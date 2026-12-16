@@ -23,6 +23,72 @@
   if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root = document.documentElement;
 
+  // smooth, gliding scroll (home page loads Lenis; mouse wheel and trackpad only, touch stays native)
+  var lenis = null;
+  if(window.Lenis){
+    lenis = new Lenis({lerp:0.09, smoothWheel:true});
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href'); if(id.length < 2) return;
+        var t = document.querySelector(id); if(!t) return;
+        e.preventDefault(); lenis.scrollTo(t, {offset: id === '#top' ? -200 : -10, duration:1.3});
+        history.replaceState(null, '', id);
+      });
+    });
+    if(dlg){
+      dlg.addEventListener('close', function(){ lenis.start(); });
+      document.querySelectorAll('.resume-btn').forEach(function(b){ b.addEventListener('click', function(){ lenis.stop(); }); });
+    }
+  }
+
+  // projects: pin the section and slide the panels sideways while the page scrolls down
+  var hw = document.querySelector('.hwork'), track = document.getElementById('htrack');
+  var hsOn = false;
+  if(hw && track){
+    var panels = Array.prototype.slice.call(track.children);
+    var bar = document.getElementById('hprog'), count = document.getElementById('hcount'), hint = document.querySelector('.hfoot span');
+    var wide = matchMedia('(min-width: 900px) and (min-height: 560px)');
+    var dist = 0;
+    function layout(){
+      hsOn = wide.matches;
+      hw.classList.toggle('hs', hsOn);
+      if(!hsOn){ hw.style.height = ''; track.style.transform = ''; panels.forEach(function(p){ p.style.transform = ''; p.style.opacity = ''; }); return; }
+      // line the first panel up with the page's content column
+      var col = document.querySelector('.hwork .in').getBoundingClientRect();
+      var pad = Math.max(20, col.left + 20);
+      track.style.setProperty('--hpad', pad + 'px');
+      var last = panels[panels.length - 1];
+      dist = Math.max(0, last.offsetLeft + last.offsetWidth + pad - innerWidth);
+      hw.style.height = (dist + innerHeight) + 'px';
+      slide();
+    }
+    function slide(){
+      if(!hsOn) return;
+      var top = hw.getBoundingClientRect().top;
+      var prog = dist ? Math.min(1, Math.max(0, -top / dist)) : 0;
+      track.style.transform = 'translate3d(' + (-prog * dist).toFixed(1) + 'px,0,0)';
+      if(bar) bar.style.width = (prog * 100).toFixed(1) + '%';
+      if(hint) hint.style.opacity = prog > 0.97 ? 0 : 1;
+      // the resting spot slides from the left column (start) to the right column (end)
+      var w = panels[0].offsetWidth, pad = parseFloat(track.style.getPropertyValue('--hpad')) || 20;
+      var mid = (pad + w / 2) + prog * (innerWidth - 2 * pad - w), best = 0, bestD = 1e9;
+      panels.forEach(function(p, k){
+        var c = p.offsetLeft - prog * dist + p.offsetWidth / 2, d = Math.abs(c - mid);
+        var f = Math.min(1, d / innerWidth);
+        p.style.transform = 'scale(' + (1 - f * 0.08).toFixed(3) + ')';
+        p.style.opacity = (1 - f * 0.45).toFixed(3);
+        if(d < bestD){ bestD = d; best = k; }
+      });
+      if(count) count.textContent = String(best + 1).padStart(2, '0') + ' / ' + String(panels.length).padStart(2, '0');
+    }
+    layout();
+    addEventListener('resize', layout);
+    addEventListener('load', layout);
+    var hTick = false;
+    addEventListener('scroll', function(){ if(!hTick){ hTick = true; requestAnimationFrame(function(){ hTick = false; slide(); }); } }, {passive:true});
+  }
+
   // split the home headline into words so they can rise one after another
   var h1 = document.querySelector('.hero h1');
   if(h1){
@@ -46,7 +112,7 @@
   var groups = [
     '.hero .eyebrow, .hero .lede, .hero .btns, .hero .label',
     '.phero > *',
-    '.feat', '.row', '.skills > div', '.about > div > p', '.hl li', '.contact', '.demo-card', '.demo-note', '.note', '.pnext'
+    hsOn ? '.hfoot' : '.panel', '.skills > div', '.about > div > p', '.hl li', '.contact', '.demo-card', '.demo-note', '.note', '.pnext'
   ];
   var targets = [];
   groups.forEach(function(sel){

@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 </head>
 <body>
 
@@ -50,58 +51,62 @@
     </div>
   </div>
 
-  <section id="work" class="in">
-    <div class="sh"><h2>Selected work</h2><span>5 projects</span></div>
-
-    <article class="feat">
-      <a class="shot" data-speed="-0.06" href="projects/lifetracker.html" aria-label="Open the LifeTracker demo"><img src="images/lifetracker.png" width="1200" height="672" alt="LifeTracker's calendar page with classes, badminton and exams for December (sample data)"></a>
-      <div>
-        <h3>LifeTracker</h3>
-        <p>A macOS planner that brings to-dos, a weekly schedule, calendar, budget, gym plans, classes and a photo diary into one app. Each page is its own SwiftUI module, and they all share the same data.</p>
-        <div class="label">
-          <dl>
-            <dt>Medium</dt><dd>Swift, SwiftUI, SwiftData</dd>
-            <dt>Platform</dt><dd>macOS</dd>
-            <dt>Syncs with</dt><dd>Google Calendar</dd>
-          </dl>
+  <section id="work" class="hwork">
+    <div class="hpin">
+      <div class="in"><div class="sh"><h2>Selected work</h2><span id="hcount">5 projects</span></div></div>
+      <div class="htrack" id="htrack">
+      <article class="panel">
+        <a class="pimg" href="projects/lifetracker.html" tabindex="-1" aria-hidden="true"><img src="images/lifetracker.png" width="1200" height="672" alt="LifeTracker's calendar page with classes, badminton and exams (sample data)" loading="lazy"></a>
+        <div class="ptext">
+          <span class="kind">macOS app · Featured</span>
+          <h3><a href="projects/lifetracker.html">LifeTracker</a></h3>
+          <p>A macOS planner that brings to-dos, a weekly schedule, calendar, budget, gym plans, classes and a photo diary into one app. Each page is its own SwiftUI module, and they all share the same data.</p>
+          <div class="label"><dl><dt>Medium</dt><dd>Swift, SwiftUI, SwiftData</dd><dt>Syncs with</dt><dd>Google Calendar</dd></dl></div>
+          <div class="links"><a href="projects/lifetracker.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/LifeTracker" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
-        <div class="links"><a href="projects/lifetracker.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/LifeTracker" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </div>
-    </article>
-
-    <div class="work">
-      <article class="row">
-        <div><h3><a href="projects/internscout.html">InternScout</a></h3><span class="kind">Internship finder · Mac app and command line</span></div>
-        <div>
+      </article>
+      <article class="panel">
+        <a class="pimg" href="projects/internscout.html" tabindex="-1" aria-hidden="true"><img src="images/internscout.png" width="1200" height="743" alt="InternScout demo: a profile on the left and internship postings ranked by score on the right (sample postings)" loading="lazy"></a>
+        <div class="ptext">
+          <span class="kind">Internship finder · Mac app and command line</span>
+          <h3><a href="projects/internscout.html">InternScout</a></h3>
           <p>Pulls live internship postings from company job boards, ranks each one against my profile, and shows what's new since the last check.</p>
           <div class="label"><dl><dt>Medium</dt><dd>C++17, Dear ImGui, libcurl, multithreading</dd><dt>Scale</dt><dd>About 13,000 postings from 1,700 companies</dd></dl></div>
           <div class="links"><a href="projects/internscout.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/internscout" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
-      <article class="row">
-        <div><h3><a href="projects/search.html">Search Algorithm Explorer</a></h3><span class="kind">Pathfinding and game AI</span></div>
-        <div>
+      <article class="panel">
+        <a class="pimg" href="projects/search.html" tabindex="-1" aria-hidden="true"><img src="images/search.png" width="736" height="736" alt="An Othello game in progress against the minimax engine" loading="lazy"></a>
+        <div class="ptext">
+          <span class="kind">Pathfinding and game AI</span>
+          <h3><a href="projects/search.html">Search Algorithm Explorer</a></h3>
           <p>A* pathfinding and minimax search written from scratch in C++, to see how heuristics trade accuracy for speed. The web demo lets you play Othello and chess against the engine.</p>
           <div class="label"><dl><dt>Medium</dt><dd>C++, ported to JavaScript for the demo</dd><dt>Depth</dt><dd>Othello 5 moves, chess 4 moves</dd></dl></div>
           <div class="links"><a href="projects/search.html">Play the demo →</a><a href="https://github.com/nicole-li7/astar" target="_blank" rel="noopener">A* repo ↗</a><a href="https://github.com/nicole-li7/minimax" target="_blank" rel="noopener">Minimax repo ↗</a></div>
         </div>
       </article>
-      <article class="row">
-        <div><h3><a href="projects/cycle.html">Cycle</a></h3><span class="kind">Period tracker · macOS</span></div>
-        <div>
+      <article class="panel">
+        <a class="pimg" href="projects/cycle.html" tabindex="-1" aria-hidden="true"><img src="images/cycle.png" width="1200" height="525" alt="Cycle demo: two months of logged and predicted period days, with the next predicted date (sample data)" loading="lazy"></a>
+        <div class="ptext">
+          <span class="kind">Period tracker · macOS</span>
+          <h3><a href="projects/cycle.html">Cycle</a></h3>
           <p>A period tracker that works entirely offline. Health data never leaves the computer.</p>
           <div class="label"><dl><dt>Medium</dt><dd>C++20, SDL2, CMake</dd><dt>Network</dt><dd>None, by design</dd></dl></div>
           <div class="links"><a href="projects/cycle.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/cycle" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
-      <article class="row">
-        <div><h3><a href="projects/robots.html">Robot Router</a></h3><span class="kind">Team project · Amazon Robotics Hackathon 2026</span></div>
-        <div>
+      <article class="panel">
+        <a class="pimg" href="projects/robots.html" tabindex="-1" aria-hidden="true"><img src="images/robots.png" width="1200" height="771" alt="Robot Router demo: three robots carrying pods through one-lane aisles toward two docks" loading="lazy"></a>
+        <div class="ptext">
+          <span class="kind">Team project · Amazon Robotics Hackathon 2026</span>
+          <h3><a href="projects/robots.html">Robot Router</a></h3>
           <p>Routes warehouse robots through one-lane aisles by reserving floor space ahead in both space and time. Every plan is tested on an exact copy of the game, and the best one is kept.</p>
           <div class="label"><dl><dt>Medium</dt><dd>Python, space-time A*</dd><dt>Result</dt><dd>84 points, against 59 for the example driver</dd></dl></div>
           <div class="links"><a href="projects/robots.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/ArHackathon2026" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
+      </div>
+      <div class="in hfoot" aria-hidden="true"><div class="hbar"><i id="hprog"></i></div><span>Keep scrolling</span></div>
     </div>
   </section>
 
@@ -150,7 +155,7 @@
 
 <footer class="foot"><div class="in"><span>© 2026 Nicole Li</span><span>Vancouver, BC</span></div></footer>
 
-<dialog id="resumeDlg" class="resume-dlg" aria-label="Resume">
+<dialog id="resumeDlg" class="resume-dlg" aria-label="Resume" data-lenis-prevent>
   <div class="resume-bar">
     <span>Nicole Li · Resume</span>
     <span class="resume-actions"><a class="btn sm" href="Nicole_Li_Resume.pdf" download="Nicole_Li_Resume.pdf">Download PDF</a><button class="btn sm" type="button" id="resumeClose">Close</button></span>
@@ -158,6 +163,6 @@
   <div class="scroll"><img src="resume.jpg" alt="Nicole Li's resume: UBC computer science, projects, skills, and activities"></div>
 </dialog>
 
-<script src="site.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>

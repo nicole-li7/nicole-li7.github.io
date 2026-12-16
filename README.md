@@ -13,7 +13,7 @@ Live at https://nicole-li7.github.io. Every project page also has a demo you can
 
 **Home page**
 - **Intro** - headline, a short bio, and an "at a glance" label (school, class year, city, languages).
-- **Selected work** - LifeTracker as a featured project with a screenshot, then InternScout, Search Algorithm Explorer, Cycle, and Robot Router as a list. Each project has a label with its medium and one key fact, plus links to its page and GitHub.
+- **Selected work** - five project panels (LifeTracker, InternScout, Search Algorithm Explorer, Cycle, Robot Router), each with a screenshot of its demo, a label with its medium and one key fact, and links to its page and GitHub. On wide screens the section pins in place and the panels slide sideways as you scroll, with a counter and progress bar; on phones they stack.
 - **Skills** - grouped into languages, frameworks & tools, and concepts.
 - **About** - short bio and highlights (hackathon, badminton, physics club).
 - **Contact** - email with a copy button, plus resume, GitHub, and LinkedIn links.
@@ -30,7 +30,8 @@ Live at https://nicole-li7.github.io. Every project page also has a demo you can
 **Interactions**
 - **Resume viewer** - the resume buttons open an in-page dialog with the resume image and a download-PDF button; close with the button, a click outside, or Esc.
 - **Copy email** - the contact box copies the email address to the clipboard.
-- **Reduced motion** - smooth scrolling and transitions are turned off when the visitor prefers reduced motion.
+- **Scroll motion** - smooth scrolling on the home page ([Lenis](https://github.com/darkroomengineering/lenis)), headline words that rise in, sections that fade up, divider lines that draw across, and light parallax.
+- **Reduced motion** - all of that is turned off, and projects show as a plain list, when the visitor prefers reduced motion.
 - **Responsive** - layout adjusts for narrow screens.
 
 ## Running locally
@@ -49,7 +50,7 @@ To update the resume, replace `Nicole_Li_Resume.pdf` and `resume.jpg` (a rendere
 
 ## How it's built
 
-Plain HTML, CSS, and vanilla JavaScript. No framework, no bundler, no dependencies. Fonts are Newsreader (headings), Inter Tight (body) and JetBrains Mono (labels) from Google Fonts. Colors live in CSS variables at the top of `style.css`.
+Plain HTML, CSS, and vanilla JavaScript. No framework or bundler. The only library is Lenis for smooth scrolling, loaded from a CDN; the site works without it. Fonts are Newsreader (headings), Inter Tight (body) and JetBrains Mono (labels) from Google Fonts. Colors live in CSS variables at the top of `style.css`.
 
 ```
 index.html          home page
@@ -57,7 +58,7 @@ style.css           all styles, home and project pages
 site.js             shared by every page: resume viewer + copy-email button
 favicon.svg
 images/
-  lifetracker.png   featured screenshot (taken from the LifeTracker demo's sample data)
+  *.png             project screenshots, taken from each project page's demo (sample data)
 projects/
   lifetracker.html  each page has its own inline demo script
   internscout.html
