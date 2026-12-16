@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box}
 img{max-width:100%} [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html:not(.lenis){scroll-behavior:smooth}
 body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased}
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--bg)}
 h1,h2,h3{font-family:var(--display); font-weight:400; letter-spacing:-.02em; line-height:1.1; margin:0; text-wrap:balance}
@@ -208,3 +208,9 @@ input[type=range]{accent-color:var(--acc)}
 [data-speed]{will-change:transform}
 .motion [data-speed].rv{transform:none; transition:opacity .9s ease; transition-delay:var(--d,0ms)}
 .hfoot span{transition:opacity .4s}
+
+/* Lenis does its own smoothing; the browser's smooth scrolling must be off while it runs or the two fight */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}

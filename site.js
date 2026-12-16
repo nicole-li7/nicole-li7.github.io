@@ -26,7 +26,7 @@
   // smooth, gliding scroll (home page loads Lenis; mouse wheel and trackpad only, touch stays native)
   var lenis = null;
   if(window.Lenis){
-    lenis = new Lenis({lerp:0.09, smoothWheel:true});
+    lenis = new Lenis({lerp:0.14, smoothWheel:true, wheelMultiplier:1});
     (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
       a.addEventListener('click', function(e){
@@ -49,7 +49,7 @@
     var panels = Array.prototype.slice.call(track.children);
     var bar = document.getElementById('hprog'), count = document.getElementById('hcount'), hint = document.querySelector('.hfoot span');
     var wide = matchMedia('(min-width: 900px) and (min-height: 560px)');
-    var dist = 0;
+    var dist = 0, SPEED = 1.6;
     function layout(){
       hsOn = wide.matches;
       hw.classList.toggle('hs', hsOn);
@@ -60,13 +60,14 @@
       track.style.setProperty('--hpad', pad + 'px');
       var last = panels[panels.length - 1];
       dist = Math.max(0, last.offsetLeft + last.offsetWidth + pad - innerWidth);
-      hw.style.height = (dist + innerHeight) + 'px';
+      // panels travel 1.6x faster than the page scrolls, so the gallery doesn't drag
+      hw.style.height = (dist / SPEED + innerHeight) + 'px';
       slide();
     }
     function slide(){
       if(!hsOn) return;
       var top = hw.getBoundingClientRect().top;
-      var prog = dist ? Math.min(1, Math.max(0, -top / dist)) : 0;
+      var prog = dist ? Math.min(1, Math.max(0, -top * SPEED / dist)) : 0;
       track.style.transform = 'translate3d(' + (-prog * dist).toFixed(1) + 'px,0,0)';
       if(bar) bar.style.width = (prog * 100).toFixed(1) + '%';
       if(hint) hint.style.opacity = prog > 0.97 ? 0 : 1;
