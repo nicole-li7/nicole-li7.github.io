@@ -122,3 +122,88 @@ input[type=range]{accent-color:var(--red)}
   .hero-card .nm{bottom:48px; font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important; transition:none!important} }
+
+/* =====================================================================
+   Real poker table details
+   ===================================================================== */
+
+/* the menu bar is the table's padded rail */
+header.top{background:linear-gradient(#3a2519,#24160f 70%,#1a100a); border-bottom:0; box-shadow:0 1px 0 rgba(226,192,99,.45), 0 6px 18px rgba(0,0,0,.45)}
+
+/* headings printed on the felt, like the table's own markings */
+.title{border-top:0; padding-top:0; align-items:center; gap:16px}
+.title h2{font-style:italic; color:var(--gold); font-size:clamp(30px,4vw,42px); text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.title::before{content:""; flex:none; width:14px; height:14px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(226,192,99,.22)}
+.title::after{content:""; flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg,var(--gold),rgba(226,192,99,0))}
+
+/* a poker chip, seen from above */
+.chip{--c:#b3202c; --s:54px; position:relative; width:var(--s); height:var(--s); flex:none; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle, var(--c) 0 50%, rgba(255,255,255,.95) 51% 54%, var(--c) 55% 63%, transparent 64%),
+             repeating-conic-gradient(from 8deg, #f7f2e8 0 16deg, var(--c) 16deg 45deg);
+  box-shadow:0 2px 0 rgba(0,0,0,.35), 0 10px 16px -4px rgba(0,0,0,.45);
+  font:600 calc(var(--s) * .27)/1 var(--display); color:#fff; letter-spacing:-.02em}
+.chip.black{--c:#1c1c1f} .chip.blue{--c:#1f4fa0} .chip.white{--c:#efe9dc; color:#b3202c}
+.chip.white{background:radial-gradient(circle, #efe9dc 0 50%, #b3202c 51% 54%, #efe9dc 55% 63%, transparent 64%), repeating-conic-gradient(from 8deg, #b3202c 0 16deg, #efe9dc 16deg 45deg)}
+
+/* chips lying around on the felt (placed by site.js) */
+.felt-chips{position:absolute; inset:0; pointer-events:none; z-index:0}
+.felt-chips .chip{position:absolute; transform:rotate(var(--r,0deg))}
+.felt-chips .stack{position:absolute; width:var(--s); height:calc(var(--s) + var(--h)); }
+.felt-chips .stack .chip{left:0}
+@media (max-width:900px){ .felt-chips{display:none} }
+
+/* tags are chips: pill-shaped with the striped edge */
+.tags span{--c:#b3202c; color:#fff; background:var(--c); border:2px dashed rgba(255,255,255,.85); border-radius:999px; padding:3px 12px;
+  box-shadow:0 0 0 2px var(--c), 0 3px 0 2px rgba(0,0,0,.35); font-weight:500; margin:2px}
+.tags span:nth-child(4n+2){--c:#1c1c1f}
+.tags span:nth-child(4n+3){--c:#efe9dc; color:#17120f; border-color:rgba(179,32,44,.8)}
+.tags span:nth-child(4n+4){--c:#1f4fa0}
+.tags{gap:10px}
+
+/* buttons are chips too */
+.btn.p,.btn.red{border:2px dashed rgba(255,255,255,.7); box-shadow:0 0 0 3px var(--red), 0 5px 0 2px #6d1119; margin:3px}
+.btn.p:active,.btn.red:active{transform:translateY(3px); box-shadow:0 0 0 3px var(--red), 0 2px 0 2px #6d1119}
+.phero .btn:not(.p){background:#1c1c1f; border:2px dashed rgba(255,255,255,.55); box-shadow:0 0 0 3px #1c1c1f, 0 5px 0 2px #000; margin:3px; color:#fff}
+header.top .btn.p{border:2px dashed rgba(179,32,44,.6); box-shadow:0 0 0 3px var(--cream), 0 4px 0 2px #8e8574}
+
+/* bullet points are little chips */
+main ul{list-style:none; padding-left:0}
+main ul li{position:relative; padding-left:28px}
+main ul li::before{content:""; position:absolute; left:0; top:.32em; width:16px; height:16px; border-radius:50%;
+  background:radial-gradient(circle, #b3202c 0 42%, #fff 43% 50%, #b3202c 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #b3202c 18deg 45deg);
+  box-shadow:0 1px 0 rgba(0,0,0,.35)}
+main ul li:nth-child(3n+2)::before{background:radial-gradient(circle, #1c1c1f 0 42%, #fff 43% 50%, #1c1c1f 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #1c1c1f 18deg 45deg)}
+main ul li:nth-child(3n)::before{background:radial-gradient(circle, #1f4fa0 0 42%, #fff 43% 50%, #1f4fa0 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #1f4fa0 18deg 45deg)}
+
+/* "How it works" and "The tricky parts": each note is a playing card, dealt in a row */
+.explain{gap:26px 26px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.note{position:relative; background:#fbf7ef; color:var(--ink); border:0; border-radius:16px; padding:40px 26px 42px;
+  box-shadow:0 1px 0 #fff inset, 0 22px 40px -22px rgba(0,0,0,.7); transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s}
+.note::after{content:""; position:absolute; inset:8px; border:1px solid rgba(23,18,15,.12); border-radius:11px; pointer-events:none}
+.note::before{position:absolute; top:12px; left:16px; font:400 22px/1 serif; color:#17120f}
+.note:nth-child(4n+1)::before{content:"♠"} .note:nth-child(4n+2)::before{content:"♥"; color:#b3202c}
+.note:nth-child(4n+3)::before{content:"♣"} .note:nth-child(4n+4)::before{content:"♦"; color:#b3202c}
+.note:nth-child(odd){transform:rotate(-1.2deg)} .note:nth-child(even){transform:rotate(1deg) translateY(8px)}
+.note:hover{transform:rotate(0) translateY(-6px); box-shadow:0 1px 0 #fff inset, 0 30px 50px -22px rgba(0,0,0,.8)}
+.note h3{color:#17120f; font-size:22px}
+.note p{color:#4d453d}
+.note code{background:#f1e9da; border-color:#e3d9c9; color:#17120f}
+.note.wide{grid-column:1 / -1}
+
+/* previous / next: small face-down cards */
+.pnext{border-top:0; gap:18px; padding-top:30px}
+.pnext a{position:relative; min-width:220px; padding:16px 20px 16px 74px; border-radius:14px; background:#fbf7ef; color:#17120f; box-shadow:0 18px 30px -18px rgba(0,0,0,.7); transition:transform .25s}
+.pnext a::before{content:""; position:absolute; left:12px; top:50%; width:44px; height:62px; transform:translateY(-50%) rotate(-6deg); border-radius:6px;
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 3px, transparent 3px 8px), #b3202c; box-shadow:0 0 0 3px #fff, 0 4px 8px rgba(0,0,0,.3)}
+.pnext a:last-child{padding:16px 74px 16px 20px}
+.pnext a:last-child::before{left:auto; right:12px; transform:translateY(-50%) rotate(6deg)}
+.pnext a:hover{transform:translateY(-4px); color:#b3202c}
+.pnext small{color:#7b7166}
+
+.demo-note{color:#d3ddd5}
+.back{color:var(--gold)}
+
+@media (max-width:760px){
+  .note:nth-child(odd),.note:nth-child(even){transform:none}
+  .pnext a{min-width:0; width:100%}
+}
