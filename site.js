@@ -6,14 +6,38 @@
   var seed = 7; function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; } // same layout every visit
   function pick(){ return KINDS[Math.floor(rnd() * KINDS.length)]; }
 
-  function chip(kind, size, rot){
-    var c = document.createElement('div'); c.className = 'chip ' + kind[0]; c.textContent = kind[1];
-    c.style.setProperty('--s', size + 'px'); c.style.setProperty('--r', rot + 'deg'); return c;
+  // a casino dice chip seen from above, drawn as an SVG: white inserts with dice pips around the
+  // rim, a dashed inner ring and a plain centre with the value
+  var COLORS = { '': '#b81f2c', black: '#1c1c1f', white: '#efe9dc', blue: '#1f4fa0', green: '#1d7444' };
+  var PIPS = { 1: [[0,0]], 2: [[-1,-1],[1,1]], 3: [[-1,-1],[0,0],[1,1]], 4: [[-1,-1],[1,-1],[-1,1],[1,1]], 5: [[-1,-1],[1,-1],[0,0],[-1,1],[1,1]], 6: [[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]] };
+  var svgCache = {};
+  function chipSVG(kind, label){
+    var key = kind + label; if (svgCache[key]) return svgCache[key];
+    var base = COLORS[kind], light = kind === 'white', ins = light ? '#b81f2c' : '#f4efe4', pip = light ? '#f4efe4' : '#1c1c1f';
+    var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">';
+    out += '<circle r="49" fill="' + base + '"/>';
+    for (var i = 0; i < 8; i++) {
+      var a = (i + 0.5) * 45;
+      out += '<g transform="rotate(' + a + ') translate(0 -41)"><rect x="-8.5" y="-7.5" width="17" height="15" rx="1.5" fill="' + ins + '"/>';
+      PIPS[(i % 6) + 1].forEach(function(p){ out += '<circle cx="' + p[0] * 3.6 + '" cy="' + p[1] * 3.6 + '" r="1.5" fill="' + pip + '"/>'; });
+      out += '</g>';
+    }
+    out += '<circle r="30" fill="none" stroke="' + ins + '" stroke-width="2" stroke-dasharray="5 3.4"/>';
+    out += '<circle r="26" fill="' + base + '"/><circle r="26" fill="url(#d)"/>';
+    out += '<defs><radialGradient id="d" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient></defs>';
+    if (label) out += '<text y="7.5" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-weight="600" font-size="21" fill="' + (light ? '#17120f' : '#f4efe4') + '">' + label + '</text>';
+    out += '</svg>';
+    return (svgCache[key] = 'url("data:image/svg+xml,' + encodeURIComponent(out) + '")');
+  }
+  function chip(kind, size, rot, blank){
+    var c = document.createElement('div'); c.className = 'chip dice ' + kind[0];
+    c.style.backgroundImage = chipSVG(kind[0], blank ? '' : kind[1]);
+    c.style.setProperty('--s', size + 'px'); c.style.setProperty('--r', rot + 'deg'); c.style.setProperty('--edge', COLORS[kind[0]]); return c;
   }
   function stack(kind, size, n){
     var s = document.createElement('div'); s.className = 'stack';
     s.style.setProperty('--s', size + 'px'); s.style.setProperty('--h', (n * 5) + 'px');
-    for (var i = 0; i < n; i++) { var c = chip(kind, size, i * 37); c.style.top = ((n - 1 - i) * 5) + 'px'; if (i < n - 1) c.textContent = ''; s.appendChild(c); }
+    for (var i = 0; i < n; i++) { var c = chip(kind, size, i * 37, i < n - 1); c.style.top = ((n - 1 - i) * 5) + 'px'; s.appendChild(c); }
     return s;
   }
   // a loose pile: some single chips, some stacks, scattered in a box

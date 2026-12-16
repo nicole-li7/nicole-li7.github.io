@@ -195,22 +195,64 @@ async function start() {
   }
 
   // ---------- chips ----------
+  // Casino "dice" chips: smooth, with eight white inserts around the edge that carry dice pips,
+  // a dashed inner ring and a plain centre. The edge and top textures line up insert for insert.
   const CHIP_R = 0.135, CHIP_H = 0.034;
-  const chipGeo = new THREE.CylinderGeometry(CHIP_R, CHIP_R, CHIP_H, 10);
+  const chipGeo = new THREE.CylinderGeometry(CHIP_R, CHIP_R, CHIP_H, 40);
   const chipColors = { red: 0xb81f2c, black: 0x1c1c1f, white: 0xefe9dc, green: 0x1d7444 };
+  const hex = (col) => '#' + new THREE.Color(col).getHexString();
+  const insertCol = (col) => col === chipColors.white ? '#b81f2c' : '#f4efe4';
+  const pipCol = (col) => col === chipColors.white ? '#f4efe4' : '#1c1c1f';
+  const INSERTS = 8;
+  function pips(g, n, size) { // dice face n, centred on the origin
+    const d = size * 0.27, r = size * 0.1, at = {
+      1: [[0, 0]], 2: [[-d, -d], [d, d]], 3: [[-d, -d], [0, 0], [d, d]], 4: [[-d, -d], [d, -d], [-d, d], [d, d]],
+      5: [[-d, -d], [d, -d], [0, 0], [-d, d], [d, d]], 6: [[-d, -d], [d, -d], [-d, 0], [d, 0], [-d, d], [d, d]] }[n];
+    for (const [x, y] of at) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  }
   const chipEdge = {};
   function edgeTex(col) {
     if (chipEdge[col]) return chipEdge[col];
-    chipEdge[col] = canvasTex(256, 32, (g, w, h) => {
-      g.fillStyle = '#' + new THREE.Color(col).getHexString(); g.fillRect(0, 0, w, h);
-      g.fillStyle = col === chipColors.white ? '#b81f2c' : '#f4efe4';
-      for (let i = 0; i < 8; i++) g.fillRect(i * w / 8 + 6, 0, w / 16, h);
+    chipEdge[col] = canvasTex(512, 48, (g, w, h) => {
+      g.fillStyle = hex(col); g.fillRect(0, 0, w, h);
+      g.fillStyle = insertCol(col);
+      for (let i = 0; i < INSERTS; i++) { const cx = (i + 0.5) / INSERTS * w, bw = w / INSERTS * 0.42; g.fillRect(cx - bw / 2, 0, bw, h); }
+      const sh = g.createLinearGradient(0, 0, 0, h); // rounded-edge shading
+      sh.addColorStop(0, 'rgba(0,0,0,.28)'); sh.addColorStop(.18, 'rgba(0,0,0,0)'); sh.addColorStop(.5, 'rgba(255,255,255,.08)'); sh.addColorStop(.82, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.32)');
+      g.fillStyle = sh; g.fillRect(0, 0, w, h);
     });
     return chipEdge[col];
   }
+  function chipFace(col, label) {
+    return canvasTex(512, 512, (g, w) => {
+      const c = w / 2, R = w / 2;
+      g.fillStyle = hex(col); g.fillRect(0, 0, w, w);
+      // white inserts on the rim, each a dice face
+      for (let i = 0; i < INSERTS; i++) {
+        const th = (i + 0.5) / INSERTS * Math.PI * 2;
+        g.save(); g.translate(c + Math.cos(th) * R * 0.84, c - Math.sin(th) * R * 0.84); g.rotate(-th + Math.PI / 2);
+        g.fillStyle = insertCol(col); const bw = R * 0.33, bh = R * 0.3; g.fillRect(-bw / 2, -bh / 2, bw, bh);
+        g.fillStyle = pipCol(col); pips(g, (i % 6) + 1, R * 0.24);
+        g.restore();
+      }
+      // dashed inner ring
+      g.strokeStyle = insertCol(col); g.lineWidth = R * 0.035; g.setLineDash([R * 0.1, R * 0.07]);
+      g.beginPath(); g.arc(c, c, R * 0.62, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      // plain centre, slightly domed
+      const gr = g.createRadialGradient(c - R * 0.15, c - R * 0.15, R * 0.05, c, c, R * 0.56);
+      gr.addColorStop(0, 'rgba(255,255,255,.16)'); gr.addColorStop(1, 'rgba(0,0,0,.14)');
+      g.fillStyle = gr; g.beginPath(); g.arc(c, c, R * 0.55, 0, Math.PI * 2); g.fill();
+      if (label) {
+        g.fillStyle = col === chipColors.white ? '#17120f' : '#f4efe4'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        let fs = 92; g.font = `600 ${fs}px "Inter Tight"`;
+        while (g.measureText(label).width > R * 0.95 && fs > 34) { fs -= 3; g.font = `600 ${fs}px "Inter Tight"`; }
+        g.fillText(label, c, c + 4);
+      }
+    });
+  }
   function chipMats(col, topTex) {
-    const side = new THREE.MeshStandardMaterial({ map: edgeTex(col), roughness: 0.55, flatShading: true });
-    const top = topTex ? new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.5 }) : flat(col, { roughness: 0.5 });
+    const side = new THREE.MeshStandardMaterial({ map: edgeTex(col), roughness: 0.42 });
+    const top = new THREE.MeshStandardMaterial({ map: topTex || chipFace(col), roughness: 0.42 });
     return [side, top, top];
   }
   const plainChipMats = {}; for (const k in chipColors) plainChipMats[k] = chipMats(chipColors[k]);
@@ -220,23 +262,12 @@ async function start() {
       const mats = (i === n - 1 && topTex) ? chipMats(chipColors[colorName], topTex) : plainChipMats[colorName];
       const c = shadow(new THREE.Mesh(chipGeo, mats));
       c.position.set((Math.random() - .5) * 0.012, y0 + CHIP_H / 2 + i * CHIP_H, (Math.random() - .5) * 0.012);
-      c.rotation.y = Math.random() * Math.PI;
+      c.rotation.y = topTex && i === n - 1 ? 0 : Math.random() * Math.PI;
       g.add(c);
     }
     g.position.set(x, 0, z); return g;
   }
-  function chipTop(label, col) {
-    return canvasTex(256, 256, (g, w) => {
-      const c = '#' + new THREE.Color(col).getHexString(), light = col === chipColors.white;
-      g.fillStyle = c; g.fillRect(0, 0, w, w);
-      g.fillStyle = light ? '#b81f2c' : '#f4efe4';
-      for (let i = 0; i < 8; i++) { g.save(); g.translate(w / 2, w / 2); g.rotate(i * Math.PI / 4); g.fillRect(-10, -w / 2, 20, 28); g.restore(); }
-      g.strokeStyle = light ? 'rgba(23,18,15,.35)' : 'rgba(244,239,228,.55)'; g.lineWidth = 4; g.beginPath(); g.arc(w / 2, w / 2, w * 0.32, 0, Math.PI * 2); g.stroke();
-      g.fillStyle = light ? '#17120f' : '#f4efe4'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      let fs = 46; g.font = `600 ${fs}px "Inter Tight"`; while (g.measureText(label).width > w * 0.56 && fs > 18) { fs -= 2; g.font = `600 ${fs}px "Inter Tight"`; }
-      g.fillText(label, w / 2, w / 2 + 2);
-    });
-  }
+  function chipTop(label, col) { return chipFace(col, label); }
 
   // ---------- cards ----------
   const CW = 0.44, CD = 0.62, CT = 0.009;
@@ -347,16 +378,17 @@ async function start() {
   // dealer: chip tray, deck, dealer button
   const tray = new THREE.Group();
   const trayBox = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.5), woodDark)); tray.add(trayBox);
-  // rolls of chips lying in the tray: each runs front to back, side by side, with thin grooves between chips
-  const ROLL_R = CHIP_R * 0.8, ROLL_L = 0.4;
-  const lyingChipGeo = new THREE.CylinderGeometry(ROLL_R, ROLL_R, ROLL_L, 10).rotateX(Math.PI / 2);
-  const grooveGeo = new THREE.CylinderGeometry(ROLL_R * 1.01, ROLL_R * 1.01, 0.006, 10).rotateX(Math.PI / 2);
-  const grooveMat = flat(0x111111, { roughness: 0.8 });
-  const rollMats = {}; for (const k in chipColors) rollMats[k] = flat(chipColors[k], { roughness: 0.55 });
+  // rolls of real chips lying on their sides, one roll per slot
+  const PER_ROLL = 11, lying = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
   ['red', 'black', 'white', 'green', 'red', 'black'].forEach((c, i) => {
-    const x = -0.6 + i * 0.24;
-    const r = shadow(new THREE.Mesh(lyingChipGeo, rollMats[c])); r.position.set(x, 0.1, 0); tray.add(r);
-    for (let z = -ROLL_L / 2 + 0.05; z < ROLL_L / 2 - 0.02; z += 0.05) { const g = new THREE.Mesh(grooveGeo, grooveMat); g.position.set(x, 0.1, z); tray.add(g); }
+    const roll = new THREE.InstancedMesh(chipGeo, plainChipMats[c], PER_ROLL);
+    roll.castShadow = true; roll.receiveShadow = true;
+    for (let k = 0; k < PER_ROLL; k++) {
+      q.setFromEuler(new THREE.Euler(Math.PI / 2, 0, k * 0.7));
+      lying.compose(new THREE.Vector3(-0.7 + i * 0.28, 0.04 + CHIP_R * 0.92, -0.17 + k * (CHIP_H + 0.001)), q, one);
+      roll.setMatrixAt(k, lying);
+    }
+    tray.add(roll);
   });
   tray.position.set(0, 0.03, -R + 0.45); table.add(tray);
   for (let i = 0; i < 14; i++) { const d = card(backTex); d.position.set(-1.25, 0.008 + i * CT, -R + 0.62); d.rotation.y = 0.2; table.add(d); }

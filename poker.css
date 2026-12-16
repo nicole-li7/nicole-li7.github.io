@@ -261,3 +261,24 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
   .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 46px)) translateY(-40px) rotate(calc((var(--i) - 2.5) * 3deg)) scale(1.1)}
 }
 /* gentle snapping: a scroll that ends near a stop settles on it */
+/* bigger photo cards */
+@media (min-width:761px){
+  .three .about-stop .fan{width:540px; height:370px; right:max(30px,4vw); bottom:max(20px,4vh)}
+  .fan .ph{width:172px; padding:24px 9px 32px; transform:translateX(calc(-50% + (var(--i) - 2.5) * 66px)) rotate(calc((var(--i) - 2.5) * 7deg))}
+  .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 66px)) translateY(-46px) rotate(calc((var(--i) - 2.5) * 3deg)) scale(1.1)}
+  .fan .pc{font-size:16px} .fan .cap{font-size:15px; bottom:8px}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .three .about-stop .fan{width:460px; height:330px; right:24px}
+  .fan .ph{width:146px; transform:translateX(calc(-50% + (var(--i) - 2.5) * 54px)) rotate(calc((var(--i) - 2.5) * 7deg))}
+  .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 54px)) translateY(-40px) rotate(calc((var(--i) - 2.5) * 3deg)) scale(1.08)}
+  .fan .cap{font-size:13.5px}
+}
+@media (max-width:760px){ .fan .ph{width:138px} }
+/* keep the bigger hand fully on screen */
+@media (min-width:761px){ .three .about-stop .fan{right:max(70px,6vw); bottom:max(70px,9vh)} }
+@media (min-width:761px) and (max-width:1100px){
+  .three .about-stop .fan{width:420px; right:56px; bottom:84px}
+  .fan .ph{transform:translateX(calc(-50% + (var(--i) - 2.5) * 48px)) rotate(calc((var(--i) - 2.5) * 6deg))}
+  .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 48px)) translateY(-40px) rotate(calc((var(--i) - 2.5) * 3deg)) scale(1.08)}
+}
