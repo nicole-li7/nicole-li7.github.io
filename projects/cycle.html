@@ -1,42 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Cycle by Nicole Li: a fully offline period tracker for macOS, written in C++20 with SDL2. Health data never leaves your machine.">
-<link rel="icon" href="../figures/idea.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Cycle · Nicole Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../style.css">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
-:root{--period:#F2A7B5; --period-edge:#C8697A; --fertile:#D3F0BC; --ovu:#FFE97A}
+:root{--period:#F2A7B5; --period-edge:#C8697A; --fertile:#E6DDF6; --ovu:#FFE97A}
 .cyc{display:grid; grid-template-columns:1fr 250px; gap:24px; align-items:start}
 .months{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
 .mhead{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
-.mhead h4{font:600 18px "Fredoka",sans-serif; margin:0}
-.arrow{font:700 18px "Fredoka",sans-serif; width:34px; height:34px; border-radius:50%; border:2.5px solid var(--line); background:var(--g1); color:var(--ink); cursor:pointer}
-.arrow:focus-visible{outline:3px dashed var(--g5); outline-offset:2px}
+.mhead h4{font:600 18px "Inter Tight",sans-serif; margin:0}
+.arrow{font:700 18px "Inter Tight",sans-serif; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--g1); color:var(--ink); cursor:pointer}
+.arrow:focus-visible{outline:2px solid var(--acc); outline-offset:2px}
 .cal7{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
-.cal7 .dow{font:600 11px "Fredoka",sans-serif; text-align:center; color:var(--ink-soft)}
-.day{aspect-ratio:1; border-radius:10px; border:2px solid var(--g3); background:var(--paper); color:var(--ink); font:600 13px "Fredoka",sans-serif; cursor:pointer; position:relative; padding:0}
+.cal7 .dow{font:600 11px "Inter Tight",sans-serif; text-align:center; color:var(--ink-soft)}
+.day{aspect-ratio:1; border-radius:10px; border:2px solid var(--g3); background:var(--paper); color:var(--ink); font:600 13px "Inter Tight",sans-serif; cursor:pointer; position:relative; padding:0}
 .day:disabled{cursor:default; opacity:.9}
 .day.out{visibility:hidden}
-.day.fertile{background:var(--fertile); border-color:var(--fertile); color:#12281A}
-.day.ovu{background:var(--ovu); border-color:#D9C24E; color:#12281A}
+.day.fertile{background:var(--fertile); border-color:var(--fertile); color:#17141A}
+.day.ovu{background:var(--ovu); border-color:#D9C24E; color:#17141A}
 .day.pred{border:2.5px dashed var(--period-edge); background:var(--paper); color:var(--ink)}
-.day.logged{background:var(--period); border-color:var(--period-edge); color:#12281A}
+.day.logged{background:var(--period); border-color:var(--period-edge); color:#17141A}
 .day.today{outline:3px solid var(--line); outline-offset:1px}
-.day:focus-visible{outline:3px dashed var(--g5); outline-offset:1px}
+.day:focus-visible{outline:2px solid var(--acc); outline-offset:1px}
 .arrow.mob{visibility:hidden}
 .legend{display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; font-size:13px}
 .legend i{display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:5px; border:2px solid var(--g3)}
 .side{display:grid; gap:12px}
 .side .ctrl{display:block}
 .side .lbl{display:block; margin-bottom:4px}
-.pred-box{background:var(--g1); border:2.5px solid var(--line); border-radius:16px; padding:14px}
-.pred-box .big2{font:700 24px "Fredoka",sans-serif; line-height:1.2}
+.pred-box{background:var(--g1); border:1px solid var(--line); border-radius:16px; padding:14px}
+.pred-box .big2{font:700 24px "Inter Tight",sans-serif; line-height:1.2}
 .pred-box p{margin:4px 0 0; font-size:14px; color:var(--ink-soft)}
 .pred-box dl{display:grid; grid-template-columns:1fr auto; gap:3px 10px; margin:10px 0 0; font-size:14px}
 .pred-box dd{margin:0; font-weight:800}
@@ -50,48 +50,34 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="p-group" viewBox="0 0 241 169"><image href="../figures/group.png" width="241" height="169"/></symbol>
-  <symbol id="p-present" viewBox="0 0 165 276"><image href="../figures/present.png" width="165" height="276"/></symbol>
-  <symbol id="p-idea" viewBox="0 0 127 259"><image href="../figures/idea.png" width="127" height="259"/></symbol>
-</svg>
-<div class="floaters" aria-hidden="true">
-  <span class="s1" style="left:5%;top:16%;background:var(--g3);animation-delay:-2s"></span>
-  <span class="s3" style="left:86%;top:10%;background:var(--g2);animation-delay:-1s;width:80px;height:80px"></span>
-  <span class="s2" style="left:90%;top:62%;background:var(--g4);animation-delay:-8s;width:50px;height:50px"></span>
-</div>
-<canvas id="sparkles" aria-hidden="true"></canvas>
 
-<nav class="nav" aria-label="Site">
-  <ul>
-    <li><a href="../index.html">home</a></li>
-    <li><a href="../index.html#projects">projects</a></li>
-    <li><a href="../index.html#contact">say hi</a></li>
-    <li><button class="theme" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button></li>
-  </ul>
-</nav>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../index.html">Nicole Li</a>
+    <nav class="navl" aria-label="Main">
+      <a class="hide" href="../index.html#work">Work</a><a class="hide" href="../index.html#about">About</a><a class="hide" href="../index.html#contact">Contact</a>
+      <a class="btn p sm" href="../Nicole_Li_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap">
   <header class="phero">
     <div>
-      <a class="back" href="../index.html#projects"><span class="ar">←</span> back to the sticker book</a><br>
+      <a class="back" href="../index.html#work"><span class="ar">←</span> All projects</a><br>
       <span class="eyebrow">C++20 · Mac app · offline</span>
       <h1>Cycle</h1>
       <p class="plead">A period tracker for macOS that never touches the internet. No account, no cloud, no analytics. Your cycle data is plain text files on your own Mac, because health data shouldn't have to go anywhere else.</p>
       <div class="tags"><span>C++20</span><span>SDL2</span><span>CMake</span><span>privacy</span></div>
       <div class="btns">
-        <a class="btn" href="#demo">try it ✨</a>
-        <a class="btn alt" href="https://github.com/nicole-li7/cycle" target="_blank" rel="noopener">github</a>
+        <a class="btn p" href="#demo">Try the demo</a>
+        <a class="btn" href="https://github.com/nicole-li7/cycle" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="pad a"></div>
-      <div class="smk hero-smk" style="width:70%;left:15%;bottom:22%"><svg viewBox="0 0 241 169"><use href="#p-group"/></svg></div>
     </div>
   </header>
 
   <section id="demo">
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 165 276"><use href="#p-present"/></svg></div><h2>try it</h2></div>
+    <div class="title"><h2>Try it</h2></div>
     <div class="demo-card">
       <h3 class="demo-sub">Log a few periods, watch the prediction learn</h3>
       <p>There's some sample history already (use ‹ to see earlier months). Click days up to today to log or un-log them, and change the setup answers on the right. The prediction starts from what you told it and moves toward what you actually log.</p>
@@ -122,7 +108,7 @@
   </section>
 
   <section>
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 127 259"><use href="#p-idea"/></svg></div><h2>how it works</h2></div>
+    <div class="title"><h2>How it works</h2></div>
     <div class="explain">
       <div class="note">
         <h3>Your data is just files</h3>
@@ -156,7 +142,7 @@
   </section>
 
   <section>
-    <div class="title"><h2>the tricky parts</h2></div>
+    <div class="title"><h2>The tricky parts</h2></div>
     <div class="explain">
       <div class="note">
         <h3>A real, self-contained app</h3>
@@ -170,11 +156,11 @@
   </section>
 
   <nav class="pnext" aria-label="More projects">
-    <a class="btn alt" href="search.html"><small>← previous</small>Search Algorithm Explorer</a>
-    <a class="btn alt" href="robots.html"><small>next →</small>Robot Router</a>
+    <a href="search.html"><small>← Previous</small>Search Algorithm Explorer</a>
+    <a href="robots.html"><small>Next →</small>Robot Router</a>
   </nav>
 </main>
-<footer>made with ♥ and a lot of little green coworkers · © 2026 Nicole Li</footer>
+<footer class="foot"><div class="in"><span>© 2026 Nicole Li</span><span>Vancouver, BC</span></div></footer>
 
 <script src="../site.js"></script>
 <script>

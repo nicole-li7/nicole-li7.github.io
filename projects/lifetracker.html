@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="LifeTracker by Nicole Li: my own Notion. To-dos, weekly schedule, calendar, budget, gym, school and a photo diary in one SwiftUI app.">
-<link rel="icon" href="../figures/idea.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>LifeTracker · Nicole Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../style.css">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
 /* the mock uses LifeTracker's own palette from Theme.swift */
 .lt{--brand:#E9B8A6; --page:#FFEFEF; --side:#F0EBE3; --bar:#F3D0D7; --hover:#F5EEE6; --tx:#6E5647; --inc:#5E9E7E; --exp:#C8697A; --gcal:#CFE0F0; --peach:#FDD9D8;
-  border:3px solid var(--line); border-radius:18px; overflow:hidden; background:var(--page); color:var(--tx); font-family:-apple-system,"SF Pro Text","Nunito",system-ui,sans-serif; font-size:14.5px; box-shadow:4px 4px 0 var(--ink)}
+  border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--page); color:var(--tx); font-family:-apple-system,"SF Pro Text",system-ui,sans-serif; font-size:14.5px}
 .lt-bar{display:flex; align-items:center; gap:7px; padding:9px 12px; background:var(--bar); border-bottom:1.5px solid rgba(110,86,71,.2)}
 .lt-bar i{width:12px; height:12px; border-radius:50%; background:#FF6159} .lt-bar i:nth-child(2){background:#FFBD2E} .lt-bar i:nth-child(3){background:#28C941}
 .lt-bar span{margin-left:auto; margin-right:auto; font-weight:600; font-size:13px; transform:translateX(-24px)}
@@ -93,48 +93,34 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="p-plane" viewBox="0 0 204 268"><image href="../figures/plane.png" width="204" height="268"/></symbol>
-  <symbol id="p-present" viewBox="0 0 165 276"><image href="../figures/present.png" width="165" height="276"/></symbol>
-  <symbol id="p-idea" viewBox="0 0 127 259"><image href="../figures/idea.png" width="127" height="259"/></symbol>
-</svg>
-<div class="floaters" aria-hidden="true">
-  <span class="s1" style="left:5%;top:16%;background:var(--g3);animation-delay:-2s"></span>
-  <span class="s3" style="left:86%;top:10%;background:var(--g2);animation-delay:-1s;width:80px;height:80px"></span>
-  <span class="s2" style="left:90%;top:62%;background:var(--g4);animation-delay:-8s;width:50px;height:50px"></span>
-</div>
-<canvas id="sparkles" aria-hidden="true"></canvas>
 
-<nav class="nav" aria-label="Site">
-  <ul>
-    <li><a href="../index.html">home</a></li>
-    <li><a href="../index.html#projects">projects</a></li>
-    <li><a href="../index.html#contact">say hi</a></li>
-    <li><button class="theme" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button></li>
-  </ul>
-</nav>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../index.html">Nicole Li</a>
+    <nav class="navl" aria-label="Main">
+      <a class="hide" href="../index.html#work">Work</a><a class="hide" href="../index.html#about">About</a><a class="hide" href="../index.html#contact">Contact</a>
+      <a class="btn p sm" href="../Nicole_Li_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap">
   <header class="phero">
     <div>
-      <a class="back" href="../index.html#projects"><span class="ar">←</span> back to the sticker book</a><br>
+      <a class="back" href="../index.html#work"><span class="ar">←</span> All projects</a><br>
       <span class="eyebrow">Swift · SwiftUI · SwiftData</span>
       <h1>LifeTracker</h1>
-      <p class="plead">My own Notion. To-dos, my weekly schedule, calendar, budget, gym plans, classes and a photo diary, all in one native Mac app built on shared data. I use it every day.</p>
+      <p class="plead">To-dos, a weekly schedule, calendar, budget, gym plans, classes and a photo diary in one native Mac app. Every page is built on the same shared data.</p>
       <div class="tags"><span>Swift</span><span>SwiftUI</span><span>SwiftData</span><span>OAuth / Google Calendar</span></div>
       <div class="btns">
-        <a class="btn" href="#demo">try it ✨</a>
-        <a class="btn alt" href="https://github.com/nicole-li7/LifeTracker" target="_blank" rel="noopener">github</a>
+        <a class="btn p" href="#demo">Try the demo</a>
+        <a class="btn" href="https://github.com/nicole-li7/LifeTracker" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="pad a"></div>
-      <div class="smk hero-smk"><svg viewBox="0 0 204 268"><use href="#p-plane"/></svg></div>
     </div>
   </header>
 
   <section id="demo">
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 165 276"><use href="#p-present"/></svg></div><h2>try it</h2></div>
+    <div class="title"><h2>Try it</h2></div>
     <div class="demo-card">
       <h3 class="demo-sub">Click around the app</h3>
       <p>Every page in the sidebar works. Tick off to-dos, add a budget entry, pick a gym day.</p>
@@ -150,7 +136,7 @@
   </section>
 
   <section>
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 127 259"><use href="#p-idea"/></svg></div><h2>how it works</h2></div>
+    <div class="title"><h2>How it works</h2></div>
     <div class="explain">
       <div class="note">
         <h3>Seven pages, one set of data</h3>
@@ -180,7 +166,7 @@
   </section>
 
   <section>
-    <div class="title"><h2>the tricky parts</h2></div>
+    <div class="title"><h2>The tricky parts</h2></div>
     <div class="explain">
       <div class="note">
         <h3>The migration that ate my classes</h3>
@@ -194,11 +180,11 @@
   </section>
 
   <nav class="pnext" aria-label="More projects">
-    <a class="btn alt" href="robots.html"><small>← previous</small>Robot Router</a>
-    <a class="btn alt" href="internscout.html"><small>next →</small>InternScout</a>
+    <a href="robots.html"><small>← Previous</small>Robot Router</a>
+    <a href="internscout.html"><small>Next →</small>InternScout</a>
   </nav>
 </main>
-<footer>made with ♥ and a lot of little green coworkers · © 2026 Nicole Li</footer>
+<footer class="foot"><div class="in"><span>© 2026 Nicole Li</span><span>Vancouver, BC</span></div></footer>
 
 <script src="../site.js"></script>
 <script>

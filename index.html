@@ -3,236 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Nicole Li, computer science student at UBC. iOS apps, C++ search algorithms, and a privacy-first period tracker.">
+<meta name="description" content="Nicole Li, computer science student at UBC. Mac apps in Swift, C++ tools and search algorithms, and an offline period tracker.">
 <meta property="og:title" content="Nicole Li">
-<meta property="og:description" content="CS student at UBC who makes small, polished apps for real life.">
-<meta property="og:image" content="matcha.jpg">
-<link rel="icon" href="figures/idea.png">
-<title>Nicole's Sticker Book</title>
+<meta property="og:description" content="Computer science student at UBC who builds the apps she wishes existed.">
+<meta property="og:image" content="images/lifetracker.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Nicole Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="p-approve" viewBox="0 0 148 247"><image href="figures/approve.png" width="148" height="247"/></symbol>
-  <symbol id="p-research" viewBox="0 0 162 238"><image href="figures/research.png" width="162" height="238"/></symbol>
-  <symbol id="p-present" viewBox="0 0 165 276"><image href="figures/present.png" width="165" height="276"/></symbol>
-  <symbol id="p-idea" viewBox="0 0 127 259"><image href="figures/idea.png" width="127" height="259"/></symbol>
-  <symbol id="p-road" viewBox="0 0 235 246"><image href="figures/road.png" width="235" height="246"/></symbol>
-  <symbol id="p-bubbles" viewBox="0 0 254 277"><image href="figures/bubbles.png" width="254" height="277"/></symbol>
-  <symbol id="p-plane" viewBox="0 0 204 268"><image href="figures/plane.png" width="204" height="268"/></symbol>
-  <symbol id="p-sunbath" viewBox="0 0 254 163"><image href="figures/sunbath.png" width="254" height="163"/></symbol>
-  <symbol id="p-sing" viewBox="0 0 148 279"><image href="figures/sing.png" width="148" height="279"/></symbol>
-  <symbol id="p-skate" viewBox="0 0 178 280"><image href="figures/skate.png" width="178" height="280"/></symbol>
-  <symbol id="p-garden" viewBox="0 0 178 238"><image href="figures/garden.png" width="178" height="238"/></symbol>
-  <symbol id="p-walk" viewBox="0 0 220 262"><image href="figures/walk.png" width="220" height="262"/></symbol>
-  <symbol id="p-group" viewBox="0 0 241 169"><image href="figures/group.png" width="241" height="169"/></symbol>
-</svg>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top">Nicole Li</a>
+    <nav class="navl" aria-label="Main">
+      <a class="hide" href="#work">Work</a><a class="hide" href="#about">About</a><a class="hide" href="#contact">Contact</a>
+      <a class="btn p sm resume-btn" href="Nicole_Li_Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
 
-<div class="floaters" aria-hidden="true">
-  <span class="s1" style="left:5%;top:16%;background:var(--g3);animation-delay:-2s"></span>
-  <span class="s2" style="left:12%;top:72%;background:var(--g4);animation-delay:-5s;width:40px;height:40px"></span>
-  <span class="s3" style="left:86%;top:10%;background:var(--g2);animation-delay:-1s;width:80px;height:80px"></span>
-  <span class="s1" style="left:90%;top:62%;background:var(--g3);animation-delay:-8s;width:50px;height:50px"></span>
-  <span class="s2" style="left:46%;top:88%;background:var(--g4);animation-delay:-3s;width:36px;height:36px"></span>
-  <span class="s3" style="left:68%;top:42%;background:var(--g2);animation-delay:-6s;width:44px;height:44px"></span>
-</div>
-<canvas id="sparkles" aria-hidden="true"></canvas>
-<div class="smk corner" title="hi" aria-hidden="true"><svg viewBox="0 0 254 163"><use href="#p-sunbath"/></svg></div>
-
-<nav class="nav" aria-label="Sections">
-  <ul>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#about">about</a></li>
-    <li><a href="#contact">say hi</a></li>
-    <li><button class="theme" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button></li>
-  </ul>
-</nav>
-
-<main class="wrap">
-  <section class="hero">
+<main id="top">
+  <div class="in hero">
     <div>
-      <span class="eyebrow">UBC computer science · vancouver</span>
-      <h1>hi, i'm <span class="squiggle">Nicole</span> <span class="wave">👋</span></h1>
-      <p class="role">i make <span class="typed" id="typed">things i wish existed</span></p>
-      <p class="lead">Computer science student at the University of British Columbia who likes shipping small, polished apps for real life. An all-in-one iOS planner, search algorithms written from scratch in C++, and a privacy-first period tracker so far. Looking for a summer 2027 internship.</p>
+      <div class="eyebrow dot">Open to summer 2027 internships</div>
+      <h1>I build the apps I <em>wish existed.</em></h1>
+      <p class="lede">Computer science student at the University of British Columbia. I work mostly in C++, Swift, Python and Java, on apps I'd actually use myself.</p>
       <div class="btns">
-        <a class="btn" href="#projects">see my stuff ✨</a>
-        <button class="btn alt resume-btn" type="button">resume</button>
-        <a class="btn alt" href="https://github.com/nicole-li7" target="_blank" rel="noopener">github</a>
+        <a class="btn p resume-btn" href="Nicole_Li_Resume.pdf">View resume</a>
+        <a class="btn" href="#work">See projects</a>
+        <a class="btn" href="https://github.com/nicole-li7" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div>
-      <div class="stage" id="stage" role="img" aria-label="A little green figure researching on a laptop. Click for a good idea." tabindex="0">
-        <div class="pad a"></div>
-        <div class="smk hero-smk"><svg viewBox="0 0 162 238"><use href="#p-research"/></svg></div>
-        <div class="smk idea"><svg viewBox="0 0 40 40"><circle class="bulb" cx="20" cy="16" r="12"/><rect class="prop" x="14" y="27" width="12" height="7" rx="2"/><path d="M6 6 l-3 -3 M34 6 l3 -3 M20 -2 v-3" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="smk buddy"><svg viewBox="0 0 254 277"><use href="#p-bubbles"/></svg></div>
+    <div class="label" aria-label="At a glance">
+      <span class="t">Nicole Li</span>
+      <span class="s">Software developer and student</span>
+      <dl>
+        <dt>Studying</dt><dd>BSc Computer Science, UBC</dd>
+        <dt>Class of</dt><dd>2029</dd>
+        <dt>Based in</dt><dd>Vancouver, BC</dd>
+        <dt>Works in</dt><dd>C++, Swift, Python, Java</dd>
+      </dl>
+    </div>
+  </div>
+
+  <section id="work" class="in">
+    <div class="sh"><h2>Selected work</h2><span>5 projects</span></div>
+
+    <article class="feat">
+      <a class="shot" href="projects/lifetracker.html" aria-label="Open the LifeTracker demo"><img src="images/lifetracker.png" width="1200" height="672" alt="LifeTracker's calendar page with classes, badminton and exams for December (sample data)"></a>
+      <div>
+        <h3>LifeTracker</h3>
+        <p>A macOS planner that brings to-dos, a weekly schedule, calendar, budget, gym plans, classes and a photo diary into one app. Each page is its own SwiftUI module, and they all share the same data.</p>
+        <div class="label">
+          <dl>
+            <dt>Medium</dt><dd>Swift, SwiftUI, SwiftData</dd>
+            <dt>Platform</dt><dd>macOS</dd>
+            <dt>Syncs with</dt><dd>Google Calendar</dd>
+          </dl>
+        </div>
+        <div class="links"><a href="projects/lifetracker.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/LifeTracker" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
+    </article>
+
+    <div class="work">
+      <article class="row">
+        <div><h3><a href="projects/internscout.html">InternScout</a></h3><span class="kind">Internship finder · Mac app and command line</span></div>
+        <div>
+          <p>Pulls live internship postings from company job boards, ranks each one against my profile, and shows what's new since the last check.</p>
+          <div class="label"><dl><dt>Medium</dt><dd>C++17, Dear ImGui, libcurl, multithreading</dd><dt>Scale</dt><dd>About 13,000 postings from 1,700 companies</dd></dl></div>
+          <div class="links"><a href="projects/internscout.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/internscout" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article class="row">
+        <div><h3><a href="projects/search.html">Search Algorithm Explorer</a></h3><span class="kind">Pathfinding and game AI</span></div>
+        <div>
+          <p>A* pathfinding and minimax search written from scratch in C++, to see how heuristics trade accuracy for speed. The web demo lets you play Othello and chess against the engine.</p>
+          <div class="label"><dl><dt>Medium</dt><dd>C++, ported to JavaScript for the demo</dd><dt>Depth</dt><dd>Othello 5 moves, chess 4 moves</dd></dl></div>
+          <div class="links"><a href="projects/search.html">Play the demo →</a><a href="https://github.com/nicole-li7/astar" target="_blank" rel="noopener">A* repo ↗</a><a href="https://github.com/nicole-li7/minimax" target="_blank" rel="noopener">Minimax repo ↗</a></div>
+        </div>
+      </article>
+      <article class="row">
+        <div><h3><a href="projects/cycle.html">Cycle</a></h3><span class="kind">Period tracker · macOS</span></div>
+        <div>
+          <p>A period tracker that works entirely offline. Health data never leaves the computer.</p>
+          <div class="label"><dl><dt>Medium</dt><dd>C++20, SDL2, CMake</dd><dt>Network</dt><dd>None, by design</dd></dl></div>
+          <div class="links"><a href="projects/cycle.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/cycle" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article class="row">
+        <div><h3><a href="projects/robots.html">Robot Router</a></h3><span class="kind">Team project · Amazon Robotics Hackathon 2026</span></div>
+        <div>
+          <p>Routes warehouse robots through one-lane aisles by reserving floor space ahead in both space and time. Every plan is tested on an exact copy of the game, and the best one is kept.</p>
+          <div class="label"><dl><dt>Medium</dt><dd>Python, space-time A*</dd><dt>Result</dt><dd>84 points, against 59 for the example driver</dd></dl></div>
+          <div class="links"><a href="projects/robots.html">Demo &amp; details →</a><a href="https://github.com/nicole-li7/ArHackathon2026" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="projects">
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 165 276"><use href="#p-present"/></svg></div><h2>things i've made</h2></div>
-    <div class="grid">
-      <div class="sticker">
-        <div class="peekwrap" aria-hidden="true"><div class="smk" style="left:66%"><svg viewBox="0 0 127 259"><use href="#p-idea"/></svg></div></div>
-        <div class="smk edge" aria-hidden="true"><svg viewBox="0 0 204 268"><use href="#p-plane"/></svg></div>
-        <div class="art a1"><div class="check"><div><i></i>budget: on track</div><div><i></i>CPSC lecture 2pm</div><div><i></i>finish problem set</div></div></div>
-        <h3><a class="open" href="projects/lifetracker.html">LifeTracker</a></h3>
-        <p>My own Notion. An all-in-one iOS planner that pulls budgeting, calendar, to-do lists, class schedules, and notes into one interface, built from interconnected SwiftUI modules over shared data models. I use it every day.</p>
-        <div class="tags"><span>Swift</span><span>SwiftUI</span><span>iOS</span></div>
-        <div class="links2"><a class="go" href="projects/lifetracker.html">demo &amp; details <span class="ar">→</span></a><a class="go" href="https://github.com/nicole-li7/LifeTracker" target="_blank" rel="noopener">github <span class="ar">→</span></a></div>
-      </div>
-      <div class="sticker">
-        <div class="peekwrap" aria-hidden="true"><div class="smk" style="left:64%"><svg viewBox="0 0 148 247"><use href="#p-approve"/></svg></div></div>
-        <div class="art a2"><div class="rank"><div><b>98</b><i></i><em>NEW</em></div><div><b>91</b><i></i></div><div><b>84</b><i></i><em>NEW</em></div></div></div>
-        <h3><a class="open" href="projects/internscout.html">InternScout</a></h3>
-        <p>A Mac app that pulls about 13,000 live internship postings from 1,700 companies and ranks every one against my profile, so the best matches are always at the top. It tells me what's new since I last checked.</p>
-        <div class="tags"><span>C++17</span><span>Dear ImGui</span><span>libcurl</span><span>multithreading</span></div>
-        <div class="links2"><a class="go" href="projects/internscout.html">demo &amp; details <span class="ar">→</span></a><a class="go" href="https://github.com/nicole-li7/internscout" target="_blank" rel="noopener">github <span class="ar">→</span></a></div>
-      </div>
-      <div class="sticker">
-        <div class="peekwrap" aria-hidden="true"><div class="smk" style="left:62%"><svg viewBox="0 0 165 276"><use href="#p-present"/></svg></div></div>
-        <div class="smk hang" aria-hidden="true"><svg viewBox="0 0 235 246"><use href="#p-road"/></svg></div>
-        <div class="art a3"><div class="pg">
-          <i class="s p" style="--d:0"></i><i class="p" style="--d:1"></i><i class="p" style="--d:2"></i><i class="w"></i><i></i><i></i><i></i>
-          <i></i><i class="w"></i><i class="p" style="--d:3"></i><i class="w"></i><i></i><i class="w"></i><i></i>
-          <i></i><i></i><i class="p" style="--d:4"></i><i class="p" style="--d:5"></i><i class="p" style="--d:6"></i><i class="w"></i><i></i>
-          <i></i><i class="w"></i><i></i><i class="w"></i><i class="p" style="--d:7"></i><i class="p" style="--d:8"></i><i class="g"></i>
-        </div></div>
-        <h3><a class="open" href="projects/search.html">Search Algorithm Explorer</a></h3>
-        <p>A* pathfinding and Minimax adversarial search, implemented from scratch in C++ with full game-tree traversal, to study how heuristics trade accuracy for speed in game AI.</p>
-        <div class="tags"><span>C++</span><span>A*</span><span>Minimax</span><span>game AI</span></div>
-        <div class="links2"><a class="go" href="projects/search.html">demo &amp; details <span class="ar">→</span></a><a class="go" href="https://github.com/nicole-li7/astar" target="_blank" rel="noopener">A* repo <span class="ar">→</span></a><a class="go" href="https://github.com/nicole-li7/minimax" target="_blank" rel="noopener">Minimax repo <span class="ar">→</span></a></div>
-      </div>
-      <div class="sticker">
-        <div class="peekwrap" aria-hidden="true"><div class="smk" style="left:8%"><svg viewBox="0 0 241 169"><use href="#p-group"/></svg></div></div>
-        <div class="art a4"><div class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="lock">🔒 offline</span></div>
-        <h3><a class="open" href="projects/cycle.html">Cycle</a></h3>
-        <p>A fully offline period tracker for macOS in C++20 with SDL2. Health data never leaves your machine, because it shouldn't have to.</p>
-        <div class="tags"><span>C++20</span><span>SDL2</span><span>CMake</span><span>privacy</span></div>
-        <div class="links2"><a class="go" href="projects/cycle.html">demo &amp; details <span class="ar">→</span></a><a class="go" href="https://github.com/nicole-li7/cycle" target="_blank" rel="noopener">github <span class="ar">→</span></a></div>
-      </div>
-      <div class="sticker">
-        <div class="peekwrap" aria-hidden="true"><div class="smk" style="left:66%"><svg viewBox="0 0 220 262"><use href="#p-walk"/></svg></div></div>
-        <div class="art a5"><div class="lanes"><i></i><i></i><i></i><b class="bot r1"></b><b class="bot r2"></b><b class="bot r3"></b><span class="dock d1"></span><span class="dock d2"></span></div></div>
-        <h3><a class="open" href="projects/robots.html">Robot Router</a></h3>
-        <p>Our team's entry for the Amazon Robotics Hackathon 2026. It routes warehouse robots through one-lane aisles by booking the floor ahead in space and time, testing every plan on an exact copy of the game, and keeping the best. 84 points to the example driver's 59.</p>
-        <div class="tags"><span>Python</span><span>space-time A*</span><span>planning</span><span>hackathon</span></div>
-        <div class="links2"><a class="go" href="projects/robots.html">demo &amp; details <span class="ar">→</span></a><a class="go" href="https://github.com/nicole-li7/ArHackathon2026" target="_blank" rel="noopener">github <span class="ar">→</span></a></div>
-      </div>
+  <section id="skills" class="in">
+    <div class="sh"><h2>Skills</h2></div>
+    <div class="skills">
+      <div><h3>Languages</h3><div class="chips"><span>C++</span><span>Swift</span><span>Python</span><span>Java</span><span>JavaScript</span><span>HTML / CSS</span></div></div>
+      <div><h3>Frameworks &amp; tools</h3><div class="chips"><span>SwiftUI</span><span>SDL2</span><span>CMake</span><span>Git / GitHub</span><span>Xcode</span><span>VS Code</span></div></div>
+      <div><h3>Concepts</h3><div class="chips"><span>Data structures</span><span>OOP design</span><span>A* search</span><span>Minimax</span><span>API integration</span></div></div>
     </div>
   </section>
 
-  <section aria-label="Skills" class="skills">
-    <div class="smk skater" aria-hidden="true"><svg viewBox="0 0 178 280"><use href="#p-skate"/></svg></div>
-    <div class="marquee">
-      <div class="track" id="track">
-        <span class="chip">C++</span><span class="chip">Swift</span><span class="chip">Java</span><span class="chip">Python</span>
-        <span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">SwiftUI</span><span class="chip">Git / GitHub</span>
-        <span class="chip">Xcode</span><span class="chip">VS Code</span><span class="chip">A* search</span><span class="chip">Minimax</span>
-        <span class="chip">data structures</span><span class="chip">OOP design</span><span class="chip">API integration</span><span class="chip">SDL2 / CMake</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 178 238"><use href="#p-garden"/></svg></div><h2>a little about me</h2></div>
+  <section id="about" class="in">
+    <div class="sh"><h2>About</h2></div>
     <div class="about">
       <div>
-        <p>I'm studying computer science at the University of British Columbia in Vancouver, class of 2029. I learn best by building things I'd actually use. Most of my projects started as "why isn't there a nice app for this?" and turned into one.</p>
-        <ul>
-          <li>Placed 3rd overall at the UBC Amazon Robotics Hackathon.</li>
-          <li>Provincial junior badminton champion. I also coached camps of 25+ kids at Shuttlesport Badminton Academy.</li>
-          <li>Led my high school physics club and coached our team at the UBC Physics Olympics.</li>
-          <li>Coursework so far: data structures &amp; algorithms, computer systems, software construction, discrete math, linear algebra.</li>
-          <li>Collector of Smiskis that hide in corners.</li>
-        </ul>
+        <p class="big">I learn best by building things I'd actually use. Most of my projects started with a small problem in my own life.</p>
+        <p>I'm studying computer science at UBC in Vancouver, class of 2029. My coursework so far includes data structures and algorithms, computer systems, software construction, discrete math and linear algebra.</p>
       </div>
-      <div class="aside">
-        <div class="pad b"></div>
-        <div class="smk thinker" aria-hidden="true"><svg viewBox="0 0 127 259"><use href="#p-idea"/></svg></div>
-        <div class="fan">
-          <figure class="polaroid p1">
-            <div class="photo"><img src="arena.jpg" alt="Nicole at a concert in an arena"></div>
-            <figcaption>concert night</figcaption>
-          </figure>
-          <figure class="polaroid p2">
-            <div class="peekwrap" aria-hidden="true"><div class="smk" style="left:10%"><svg viewBox="0 0 148 279"><use href="#p-sing"/></svg></div></div>
-            <div class="photo"><img src="matcha.jpg" alt="Nicole sipping a matcha latte on a bench"></div>
-            <figcaption>matcha break</figcaption>
-          </figure>
+      <ul class="hl">
+        <li><span>Hackathon</span>3rd place overall, UBC Amazon Robotics Hackathon</li>
+        <li><span>Badminton</span>Provincial junior champion. Coached camps of 25+ kids at Shuttlesport Badminton Academy.</li>
+        <li><span>Leadership</span>Led my high school physics club and coached our team at the UBC Physics Olympics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="in">
+    <div class="contact">
+      <div>
+        <h2>Get in <em>touch.</em></h2>
+        <p>I'm open to internships, collaborations, and conversations about apps.</p>
+      </div>
+      <div class="mail">
+        <div class="addr"><a href="mailto:nicole.li.2025@gmail.com">nicole.li.2025@gmail.com</a><button type="button" id="copyEmail" data-email="nicole.li.2025@gmail.com">Copy</button></div>
+        <small>For UBC matters: <a href="mailto:nli28@student.ubc.ca">nli28@student.ubc.ca</a></small>
+        <div class="row2">
+          <a class="resume-btn" href="Nicole_Li_Resume.pdf">Resume</a>
+          <a href="https://github.com/nicole-li7" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/nicole-l-445ab8330" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
       </div>
     </div>
   </section>
-
-  <section id="contact" class="contact">
-    <h2>let's build something cute 🌱</h2>
-    <p>Open to internships, collabs, and chatting about apps. My inbox is friendly: <a href="mailto:nicole.li.2025@gmail.com">nicole.li.2025@gmail.com</a>, or <a href="mailto:nli28@student.ubc.ca">nli28@student.ubc.ca</a> for anything UBC.</p>
-    <div class="links">
-      <a class="btn big" href="mailto:nicole.li.2025@gmail.com">email me</a>
-      <a class="btn alt" href="https://github.com/nicole-li7" target="_blank" rel="noopener">github</a>
-      <a class="btn alt" href="https://www.linkedin.com/in/nicole-l-445ab8330" target="_blank" rel="noopener">linkedin</a>
-      <button class="btn alt resume-btn" type="button">resume</button>
-    </div>
-    <div class="crowd" aria-hidden="true">
-      <div class="pad c"></div>
-      <div class="smk walk"><svg viewBox="0 0 235 246"><use href="#p-road"/></svg></div>
-      <div class="smk"><svg viewBox="0 0 165 276"><use href="#p-present"/></svg></div>
-      <div class="smk"><svg viewBox="0 0 148 279"><use href="#p-sing"/></svg></div>
-      <div class="smk" style="width:130px"><svg viewBox="0 0 241 169"><use href="#p-group"/></svg></div>
-      <div class="smk walk2"><svg viewBox="0 0 220 262"><use href="#p-walk"/></svg></div>
-    </div>
-  </section>
 </main>
+
+<footer class="foot"><div class="in"><span>© 2026 Nicole Li</span><span>Vancouver, BC</span></div></footer>
+
 <dialog id="resumeDlg" class="resume-dlg" aria-label="Resume">
   <div class="resume-bar">
-    <span>Nicole Li · resume</span>
-    <span class="resume-actions"><a class="btn alt small" href="Nicole_Li_Resume.pdf" download="Nicole_Li_Resume.pdf">download pdf</a><button class="btn small" type="button" id="resumeClose">close ✕</button></span>
+    <span>Nicole Li · Resume</span>
+    <span class="resume-actions"><a class="btn sm" href="Nicole_Li_Resume.pdf" download="Nicole_Li_Resume.pdf">Download PDF</a><button class="btn sm" type="button" id="resumeClose">Close</button></span>
   </div>
   <div class="scroll"><img src="resume.jpg" alt="Nicole Li's resume: UBC computer science, projects, skills, and activities"></div>
 </dialog>
-<footer>made with ♥ and a lot of little green coworkers · © 2026 Nicole Li</footer>
 
-<script>
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // typed roles
-  var roles = ['things i wish existed', 'things that make life easier'];
-  var el = document.getElementById('typed'), ri = 0, ci = roles[0].length, del = false;
-  function tick(){
-    var word = roles[ri];
-    if(!del){ ci++; if(ci > word.length){ del = true; return setTimeout(tick, 1600); } }
-    else { ci--; if(ci < 0){ del = false; ri = (ri+1) % roles.length; ci = 0; } }
-    el.textContent = roles[ri].slice(0, Math.max(ci,0));
-    setTimeout(tick, del ? 45 : 90);
-  }
-  if(!reduce) setTimeout(tick, 1600);
-
-  // hero: click for a good idea
-  var st = document.getElementById('stage');
-  function idea(){ st.classList.remove('hi'); void st.offsetWidth; st.classList.add('hi'); }
-  st.addEventListener('click', idea);
-  st.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); idea(); } });
-
-  // resume viewer
-  var dlg = document.getElementById('resumeDlg');
-  document.querySelectorAll('.resume-btn').forEach(function(b){ b.addEventListener('click', function(){ dlg.showModal(); }); });
-  document.getElementById('resumeClose').addEventListener('click', function(){ dlg.close(); });
-  dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
-
-  // marquee duplicate for seamless loop
-  var track = document.getElementById('track'); track.innerHTML += track.innerHTML;
-
-})();
-</script>
 <script src="site.js"></script>
-
 </body>
 </html>

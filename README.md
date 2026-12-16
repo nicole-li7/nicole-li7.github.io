@@ -1,6 +1,6 @@
 # nicole-li7.github.io
 
-Nicole's portfolio, built as a Smiski sticker book: light green, chunky outlines, and little green figures hiding in the corners. Live at https://nicole-li7.github.io.
+Nicole's portfolio: a clean, editorial layout with a blush-pink accent, serif headings, and gallery-style labels for each project's facts. Live at https://nicole-li7.github.io.
 
 ## Demo
 
@@ -12,11 +12,11 @@ Live at https://nicole-li7.github.io. Every project page also has a demo you can
 ## Features
 
 **Home page**
-- **Hero** - eyebrow, a waving "hi, i'm Nicole" heading, a typed-out tagline, and a researching figure you can click (or press Enter) to get a lightbulb idea.
-- **Projects** - five sticker cards (LifeTracker, InternScout, Search Algorithm Explorer, Cycle, Robot Router), each with a tiny animated mini-illustration, tags, and links to its page and GitHub.
-- **Skills** - a looping marquee of skill chips with a skater figure sliding across.
-- **About** - short bio, highlights, and two tilted polaroid photos.
-- **Contact** - email, GitHub, LinkedIn, and resume buttons over a crowd of figures.
+- **Intro** - headline, a short bio, and an "at a glance" label (school, class year, city, languages).
+- **Selected work** - LifeTracker as a featured project with a screenshot, then InternScout, Search Algorithm Explorer, Cycle, and Robot Router as a list. Each project has a label with its medium and one key fact, plus links to its page and GitHub.
+- **Skills** - grouped into languages, frameworks & tools, and concepts.
+- **About** - short bio and highlights (hackathon, badminton, physics club).
+- **Contact** - email with a copy button, plus resume, GitHub, and LinkedIn links.
 
 **Project pages** (`projects/`)
 - **Live demos** - each page has a "try it" demo that runs in the browser, ported to JavaScript from the real project's logic.
@@ -28,10 +28,9 @@ Live at https://nicole-li7.github.io. Every project page also has a demo you can
 - **Write-ups** - every page has "how it works" and "the tricky parts" notes, plus previous/next links between projects.
 
 **Interactions**
-- **Dark mode** - the moon/sun button in the nav switches themes, remembers the choice in `localStorage`, and makes the figures glow.
 - **Resume viewer** - the resume buttons open an in-page dialog with the resume image and a download-PDF button; close with the button, a click outside, or Esc.
-- **Sparkle cursor** - a canvas trail of green stars follows the mouse (fine pointers only).
-- **Reduced motion** - the typed tagline and sparkle cursor are turned off, and CSS animations are toned down, when the visitor prefers reduced motion.
+- **Copy email** - the contact box copies the email address to the clipboard.
+- **Reduced motion** - smooth scrolling and transitions are turned off when the visitor prefers reduced motion.
 - **Responsive** - layout adjusts for narrow screens.
 
 ## Running locally
@@ -50,20 +49,22 @@ To update the resume, replace `Nicole_Li_Resume.pdf` and `resume.jpg` (a rendere
 
 ## How it's built
 
-Plain HTML, CSS, and vanilla JavaScript. No framework, no bundler, no dependencies. Fonts are Fredoka (headings) and Nunito (body) from Google Fonts. The figures are PNGs placed on CSS blob shapes and reused through SVG `<symbol>`s. Colors live in CSS variables, so dark mode is just a `data-theme` swap.
+Plain HTML, CSS, and vanilla JavaScript. No framework, no bundler, no dependencies. Fonts are Newsreader (headings), Inter Tight (body) and JetBrains Mono (labels) from Google Fonts. Colors live in CSS variables at the top of `style.css`.
 
 ```
-index.html          home page (inline script: typed tagline, hero click, resume dialog, marquee)
+index.html          home page
 style.css           all styles, home and project pages
-site.js             shared by every page: theme toggle + sparkle cursor
+site.js             shared by every page: resume viewer + copy-email button
+favicon.svg
+images/
+  lifetracker.png   featured screenshot (taken from the LifeTracker demo's sample data)
 projects/
   lifetracker.html  each page has its own inline demo script
   internscout.html
   search.html
   cycle.html
   robots.html
-figures/            green figure PNGs
-arena.jpg           about-section photos
+arena.jpg           sample photos in the LifeTracker demo's Memories page
 matcha.jpg
 Nicole_Li_Resume.pdf
 resume.jpg          image shown in the resume viewer

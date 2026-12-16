@@ -1,83 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Robot Router by Nicole Li and team CookieLovers: a planner that routes warehouse robots through narrow aisles, built for the Amazon Robotics Hackathon 2026. Try it in your browser.">
-<link rel="icon" href="../figures/idea.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Robot Router · Nicole Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../style.css">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
-.floor{display:block; width:100%; height:auto; background:var(--g1); border:3px solid var(--line); border-radius:18px}
+.floor{display:block; width:100%; height:auto; background:var(--g1); border:1px solid var(--line); border-radius:18px}
 .floor .aisle{stroke:var(--g3); stroke-width:16; stroke-linecap:round}
 .floor .spot{fill:var(--paper); stroke:var(--line); stroke-width:2.5}
 .floor .store{fill:var(--g3); stroke:var(--line); stroke-width:3}
 .floor .dock{stroke:var(--line); stroke-width:3}
-.floor .lab{font:600 12px "Fredoka",sans-serif; fill:#12281A; text-anchor:middle}
-.floor .pod{stroke:#1F3A2A; stroke-width:2}
-.floor .bot circle{fill:#fff; stroke:#1F3A2A; stroke-width:3}
-.floor .bot.full circle{fill:#8AD25F}
-.floor .bot text{font:700 15px "Fredoka",sans-serif; fill:#12281A; text-anchor:middle; dominant-baseline:central}
-.floor .clock{font:600 14px "Fredoka",sans-serif; fill:var(--ink-soft)}
+.floor .lab{font:600 12px "Inter Tight",sans-serif; fill:#17141A; text-anchor:middle}
+.floor .pod{stroke:#17141A; stroke-width:2}
+.floor .bot circle{fill:#fff; stroke:#17141A; stroke-width:2}
+.floor .bot.full circle{fill:#E58AAB}
+.floor .bot text{font:700 15px "Inter Tight",sans-serif; fill:#17141A; text-anchor:middle; dominant-baseline:central}
+.floor .clock{font:600 14px "Inter Tight",sans-serif; fill:var(--ink-soft)}
 .legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:14px; color:var(--ink-soft)}
-.legend i{display:inline-block; width:12px; height:12px; border:2px solid #1F3A2A; border-radius:3px; margin-right:6px; vertical-align:-1px}
-.legend .rb{border-radius:50%; background:#fff} .legend .rf{border-radius:50%; background:#8AD25F}
+.legend i{display:inline-block; width:12px; height:12px; border:1.5px solid #17141A; border-radius:3px; margin-right:6px; vertical-align:-1px}
+.legend .rb{border-radius:50%; background:#fff} .legend .rf{border-radius:50%; background:#E58AAB}
 .scrub{width:100%; margin-top:14px}
 .bars2{display:grid; gap:8px; margin-top:16px}
-.bar2{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font:600 13.5px "Fredoka",sans-serif}
-.bar2 .track2{height:24px; background:var(--g1); border:2px solid var(--line); border-radius:8px; overflow:hidden; position:relative}
+.bar2{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font:600 13.5px "Inter Tight",sans-serif}
+.bar2 .track2{height:24px; background:var(--g1); border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative}
 .bar2 .fill{height:100%; background:var(--g4); transition:width .6s cubic-bezier(.34,1.56,.64,1)}
-.bar2 .num{position:absolute; left:8px; top:1px; font-size:12.5px; color:#12281A; white-space:nowrap}
+.bar2 .num{position:absolute; left:8px; top:1px; font-size:12.5px; color:#17141A; white-space:nowrap}
 @media (max-width:760px){ .bar2{grid-template-columns:96px 1fr} }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="p-walk" viewBox="0 0 220 262"><image href="../figures/walk.png" width="220" height="262"/></symbol>
-  <symbol id="p-present" viewBox="0 0 165 276"><image href="../figures/present.png" width="165" height="276"/></symbol>
-  <symbol id="p-idea" viewBox="0 0 127 259"><image href="../figures/idea.png" width="127" height="259"/></symbol>
-</svg>
-<div class="floaters" aria-hidden="true">
-  <span class="s1" style="left:5%;top:16%;background:var(--g3);animation-delay:-2s"></span>
-  <span class="s3" style="left:86%;top:10%;background:var(--g2);animation-delay:-1s;width:80px;height:80px"></span>
-  <span class="s2" style="left:90%;top:62%;background:var(--g4);animation-delay:-8s;width:50px;height:50px"></span>
-</div>
-<canvas id="sparkles" aria-hidden="true"></canvas>
 
-<nav class="nav" aria-label="Site">
-  <ul>
-    <li><a href="../index.html">home</a></li>
-    <li><a href="../index.html#projects">projects</a></li>
-    <li><a href="../index.html#contact">say hi</a></li>
-    <li><button class="theme" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button></li>
-  </ul>
-</nav>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../index.html">Nicole Li</a>
+    <nav class="navl" aria-label="Main">
+      <a class="hide" href="../index.html#work">Work</a><a class="hide" href="../index.html#about">About</a><a class="hide" href="../index.html#contact">Contact</a>
+      <a class="btn p sm" href="../Nicole_Li_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap">
   <header class="phero">
     <div>
-      <a class="back" href="../index.html#projects"><span class="ar">←</span> back to the sticker book</a><br>
+      <a class="back" href="../index.html#work"><span class="ar">←</span> All projects</a><br>
       <span class="eyebrow">Python · hackathon</span>
       <h1>Robot Router</h1>
       <p class="plead">Our team's entry for the Amazon Robotics Hackathon 2026, built with Jaden and Liam as team CookieLovers. Warehouse robots carry shelves of inventory to pick stations through narrow aisles, and our code decides every robot's next move so they don't jam each other up.</p>
       <div class="tags"><span>Python</span><span>space-time A*</span><span>multi-robot planning</span><span>simulation</span><span>local search</span></div>
       <div class="btns">
-        <a class="btn" href="#demo">try it ✨</a>
-        <a class="btn alt" href="https://github.com/nicole-li7/ArHackathon2026" target="_blank" rel="noopener">github</a>
+        <a class="btn p" href="#demo">Try the demo</a>
+        <a class="btn" href="https://github.com/nicole-li7/ArHackathon2026" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="pad a"></div>
-      <div class="smk hero-smk"><svg viewBox="0 0 220 262"><use href="#p-walk"/></svg></div>
     </div>
   </header>
 
   <section id="demo">
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 165 276"><use href="#p-present"/></svg></div><h2>try it</h2></div>
+    <div class="title"><h2>Try it</h2></div>
 
     <div class="demo-card">
       <h3 class="demo-sub">Three robots, fourteen pods, one-lane aisles</h3>
@@ -104,7 +90,7 @@
   </section>
 
   <section>
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 127 259"><use href="#p-idea"/></svg></div><h2>how it works</h2></div>
+    <div class="title"><h2>How it works</h2></div>
     <div class="explain">
       <div class="note">
         <h3>The challenge</h3>
@@ -138,7 +124,7 @@
   </section>
 
   <section>
-    <div class="title"><h2>the tricky parts</h2></div>
+    <div class="title"><h2>The tricky parts</h2></div>
     <div class="explain">
       <div class="note">
         <h3>Testing like a grader</h3>
@@ -152,11 +138,11 @@
   </section>
 
   <nav class="pnext" aria-label="More projects">
-    <a class="btn alt" href="cycle.html"><small>← previous</small>Cycle</a>
-    <a class="btn alt" href="lifetracker.html"><small>next →</small>LifeTracker</a>
+    <a href="cycle.html"><small>← Previous</small>Cycle</a>
+    <a href="lifetracker.html"><small>Next →</small>LifeTracker</a>
   </nav>
 </main>
-<footer>made with ♥ and a lot of little green coworkers · © 2026 Nicole Li</footer>
+<footer class="foot"><div class="in"><span>© 2026 Nicole Li</span><span>Vancouver, BC</span></div></footer>
 
 <script src="../site.js"></script>
 <script>
