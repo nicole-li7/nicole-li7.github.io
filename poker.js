@@ -347,13 +347,22 @@ async function start() {
   // dealer: chip tray, deck, dealer button
   const tray = new THREE.Group();
   const trayBox = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.5), woodDark)); tray.add(trayBox);
-  const lyingChipGeo = new THREE.CylinderGeometry(CHIP_R * 0.8, CHIP_R * 0.8, 0.9, 10).rotateZ(Math.PI / 2);
-  ['red', 'black', 'white', 'green', 'red', 'black'].forEach((c, i) => { const r = shadow(new THREE.Mesh(lyingChipGeo, plainChipMats[c])); r.position.set(-0.6 + i * 0.24, 0.1, 0); r.scale.set(1, 0.95, 0.95); tray.add(r); });
+  // rolls of chips lying in the tray: each runs front to back, side by side, with thin grooves between chips
+  const ROLL_R = CHIP_R * 0.8, ROLL_L = 0.4;
+  const lyingChipGeo = new THREE.CylinderGeometry(ROLL_R, ROLL_R, ROLL_L, 10).rotateX(Math.PI / 2);
+  const grooveGeo = new THREE.CylinderGeometry(ROLL_R * 1.01, ROLL_R * 1.01, 0.006, 10).rotateX(Math.PI / 2);
+  const grooveMat = flat(0x111111, { roughness: 0.8 });
+  const rollMats = {}; for (const k in chipColors) rollMats[k] = flat(chipColors[k], { roughness: 0.55 });
+  ['red', 'black', 'white', 'green', 'red', 'black'].forEach((c, i) => {
+    const x = -0.6 + i * 0.24;
+    const r = shadow(new THREE.Mesh(lyingChipGeo, rollMats[c])); r.position.set(x, 0.1, 0); tray.add(r);
+    for (let z = -ROLL_L / 2 + 0.05; z < ROLL_L / 2 - 0.02; z += 0.05) { const g = new THREE.Mesh(grooveGeo, grooveMat); g.position.set(x, 0.1, z); tray.add(g); }
+  });
   tray.position.set(0, 0.03, -R + 0.45); table.add(tray);
   for (let i = 0; i < 14; i++) { const d = card(backTex); d.position.set(-1.25, 0.008 + i * CT, -R + 0.62); d.rotation.y = 0.2; table.add(d); }
   const dbTex = canvasTex(256, 256, (g, w) => { g.fillStyle = '#f6f0e4'; g.beginPath(); g.arc(w / 2, w / 2, w / 2, 0, 7); g.fill(); g.fillStyle = '#17120f'; g.font = 'italic 600 120px Newsreader'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', w / 2, w / 2 + 6); g.font = '500 22px "JetBrains Mono"'; g.fillText('DEALER', w / 2, w / 2 + 84); });
   const button = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 12), [flat(0xf6f0e4), new THREE.MeshStandardMaterial({ map: dbTex, roughness: 0.5 }), flat(0xf6f0e4)]));
-  button.position.set(1.7, 0.03, -R + 0.8); table.add(button);
+  button.position.set(-1.95, 0.03, -0.95); table.add(button);
   const dealerChair = chair(); const dc = around(0, 1.25); dealerChair.position.set(dc.x, 0, dc.z); dealerChair.rotation.y = 0; scene.add(dealerChair);
 
   // the pot: skill chips, each top chip printed with a skill
@@ -380,7 +389,7 @@ async function start() {
   const BOARD_Z = -0.8;
   const RED = '#b3243f', BLACK = '#17120f';
   const boardTex = [
-    picTex({ rank: '3', suit: '♦', color: RED, img: photos[0], title: 'Matcha break', tall: true }),
+    picTex({ rank: '3', suit: '♦', color: RED, img: photos[0], title: 'Cowdog!', tall: true }),
     picTex({ rank: 'A', suit: '♣', color: BLACK, img: photos[1], title: 'Bean', tall: true }),
     picTex({ rank: '9', suit: '♥', color: RED, img: photos[2], title: 'Concert night', tall: true }),
     faceTex('7', 'Skills', 'C++ · SWIFT · PYTHON · JAVA', '♠', BLACK),
@@ -418,7 +427,7 @@ async function start() {
     return g;
   }
   const bean = makeBean();
-  bean.position.set(0.85, 0, -1.22); bean.rotation.y = -0.25; bean.scale.setScalar(0.62);
+  bean.position.set(1.17, 0, -1.4); bean.rotation.y = -0.3; bean.scale.setScalar(0.62);
   table.add(bean);
 
   const STOPS = [
@@ -498,7 +507,7 @@ async function start() {
     const w = innerWidth, h = innerHeight;
     if (narrow) camera.setViewOffset(w, h, 0, h * 0.16, w, h); else camera.setViewOffset(w, h, -w * shift, 0, w, h);
 
-    bean.rotation.y = -0.25 + Math.sin(now / 1400) * 0.06;
+    bean.rotation.y = -0.3 + Math.sin(now / 1400) * 0.06;
     // seat cards flip face up as you arrive
     seatCards.forEach((c, k) => {
       const t = clamp((cur - (k + 1) + 0.75) / 0.55);
