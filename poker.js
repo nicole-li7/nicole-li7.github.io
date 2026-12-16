@@ -392,8 +392,42 @@ async function start() {
   });
   tray.position.set(0, 0.03, -R + 0.45); table.add(tray);
   for (let i = 0; i < 14; i++) { const d = card(backTex); d.position.set(-1.25, 0.008 + i * CT, -R + 0.62); d.rotation.y = 0.2; table.add(d); }
-  const dbTex = canvasTex(256, 256, (g, w) => { g.fillStyle = '#f6f0e4'; g.beginPath(); g.arc(w / 2, w / 2, w / 2, 0, 7); g.fill(); g.fillStyle = '#17120f'; g.font = 'italic 600 120px Newsreader'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', w / 2, w / 2 + 6); g.font = '500 22px "JetBrains Mono"'; g.fillText('DEALER', w / 2, w / 2 + 84); });
-  const button = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 12), [flat(0xf6f0e4), new THREE.MeshStandardMaterial({ map: dbTex, roughness: 0.5 }), flat(0xf6f0e4)]));
+  // dealer button: a glossy acrylic puck with a rounded rim, printed like a casino button
+  const dbTex = canvasTex(1024, 1024, (g, w) => {
+    const c = w / 2, R = w / 2;
+    g.fillStyle = '#f7f3ea'; g.fillRect(0, 0, w, w);
+    const sheen = g.createRadialGradient(c - R * .3, c - R * .35, R * .05, c, c, R);
+    sheen.addColorStop(0, '#ffffff'); sheen.addColorStop(1, '#ebe4d6');
+    g.fillStyle = sheen; g.beginPath(); g.arc(c, c, R, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#b3202c'; g.lineWidth = R * .045; g.beginPath(); g.arc(c, c, R * .9, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#17120f'; g.lineWidth = R * .012; g.beginPath(); g.arc(c, c, R * .84, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(c, c, R * .5, 0, Math.PI * 2); g.stroke();
+    // DEALER around the top, DEALER around the bottom (reading the right way up)
+    const arcText = (txt, mid, radius, bottom) => {
+      g.save(); g.translate(c, c); g.font = `600 ${Math.round(R * .15)}px "Inter Tight"`; g.fillStyle = '#17120f';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const spacing = R * .12, n = txt.length;
+      for (let k = 0; k < n; k++) {
+        const a = mid + (bottom ? -1 : 1) * (k - (n - 1) / 2) * spacing / radius;
+        g.save(); g.rotate(a); g.translate(0, bottom ? radius : -radius);
+        g.fillText(txt[k], 0, 0); g.restore();
+      }
+      g.restore();
+    };
+    arcText('DEALER', 0, R * .67, false); arcText('DEALER', 0, R * .67, true);
+    // the four suits at the sides
+    g.font = `${Math.round(R * .14)}px serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    [['♠', -1, '#17120f'], ['♥', 1, '#b3202c']].forEach(([sym, side, col]) => { g.fillStyle = col; g.fillText(sym, c + side * R * .67, c - R * .07); });
+    [['♦', -1, '#b3202c'], ['♣', 1, '#17120f']].forEach(([sym, side, col]) => { g.fillStyle = col; g.fillText(sym, c + side * R * .67, c + R * .1); });
+    g.fillStyle = '#17120f'; g.font = `italic 600 ${Math.round(R * .62)}px Newsreader`; g.fillText('N', c, c + R * .05);
+  });
+  const acrylic = new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.22, metalness: 0 });
+  const BR = 0.22, BH = 0.05;
+  const button = new THREE.Group();
+  const puck = shadow(new THREE.Mesh(new THREE.CylinderGeometry(BR, BR, BH, 64), [acrylic, new THREE.MeshStandardMaterial({ map: dbTex, roughness: 0.22 }), acrylic]));
+  const rimTop = shadow(new THREE.Mesh(new THREE.TorusGeometry(BR - 0.006, 0.012, 10, 64), acrylic)); rimTop.rotation.x = Math.PI / 2; rimTop.position.y = BH / 2 - 0.006;
+  const rimBottom = rimTop.clone(); rimBottom.position.y = -BH / 2 + 0.006;
+  button.add(puck, rimTop, rimBottom);
   button.position.set(-1.95, 0.03, -0.95); table.add(button);
   const dealerChair = chair(); const dc = around(0, 1.25); dealerChair.position.set(dc.x, 0, dc.z); dealerChair.rotation.y = 0; scene.add(dealerChair);
 
