@@ -526,17 +526,68 @@ async function start() {
   }, { passive: true });
 
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-  const clickable = seatCards.concat(demoCards, [bean]);
+  // ---------- easter eggs ----------
+  // Click the dealer button and it flips like a coin. Five flips in a row (or the Konami code) rains chips.
+  button.userData = { egg: 'button' };
+  let flip = null, taps = 0, tapTimer = 0;
+  function flipButton() {
+    flip = { t0: performance.now(), dur: 950, turns: 3 + Math.floor(Math.random() * 2) };
+    taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { taps = 0; }, 1800);
+    if (taps >= 5) { taps = 0; jackpot(); }
+  }
+  const rain = [], rainKinds = ['red', 'black', 'white', 'green'];
+  const onFelt = (x, z) => Math.abs(x) <= HALF ? Math.abs(z) < R - 0.12 : Math.hypot(Math.abs(x) - HALF, z) < R - 0.12;
+  function jackpot() {
+    const now = performance.now();
+    for (let i = 0; i < 90; i++) {
+      const c = shadow(new THREE.Mesh(chipGeo, plainChipMats[rainKinds[i % 4]]));
+      c.position.set((Math.random() - 0.5) * 2 * (HALF + R * 0.8), 2.5 + Math.random() * 4.5, (Math.random() - 0.5) * 2 * R * 0.85);
+      c.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+      const land = onFelt(c.position.x, c.position.z) ? 0.02 + CHIP_H / 2 + Math.random() * 0.004 : -1.53;
+      c.userData = { vy: 0, land, spin: new THREE.Vector3((Math.random() - .5) * 9, (Math.random() - .5) * 9, (Math.random() - .5) * 9), landed: false, born: now };
+      table.add(c); rain.push(c);
+    }
+    toast('Jackpot ♠');
+  }
+  function toast(text) {
+    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = text; document.body.appendChild(t);
+    setTimeout(() => t.classList.add('out'), 1900); setTimeout(() => t.remove(), 2500);
+  }
+  const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let kpos = 0;
+  addEventListener('keydown', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kpos = k === KONAMI[kpos] ? kpos + 1 : (k === KONAMI[0] ? 1 : 0);
+    if (kpos === KONAMI.length) { kpos = 0; jackpot(); }
+  });
+  function eggs(now, dt) {
+    if (flip) {
+      const t = (now - flip.t0) / flip.dur;
+      if (t >= 1) { button.rotation.x = 0; button.position.y = 0.03; flip = null; }
+      else { button.rotation.x = ease(t) * flip.turns * Math.PI * 2; button.position.y = 0.03 + Math.sin(t * Math.PI) * 0.55; }
+    }
+    for (let i = rain.length - 1; i >= 0; i--) {
+      const c = rain[i], u = c.userData, age = (now - u.born) / 1000;
+      if (!u.landed) {
+        u.vy -= 9.8 * dt; c.position.y += u.vy * dt;
+        c.rotation.x += u.spin.x * dt; c.rotation.y += u.spin.y * dt; c.rotation.z += u.spin.z * dt;
+        if (c.position.y <= u.land) { c.position.y = u.land; c.rotation.x = 0; c.rotation.z = 0; u.landed = true; }
+      }
+      if (age > 6) { const k = Math.max(0, 1 - (age - 6) / 0.6); c.scale.setScalar(k); if (k === 0) { table.remove(c); rain.splice(i, 1); } }
+    }
+  }
+
+  const clickable = seatCards.concat(demoCards, [bean, button]);
   function hit(e) {
     const r = canvas.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
     const h = ray.intersectObjects(clickable, true)[0];
-    let o = h && h.object; while (o && !(o.userData && (o.userData.href || o.userData.photo))) o = o.parent;
+    let o = h && h.object; while (o && !(o.userData && (o.userData.href || o.userData.photo || o.userData.egg))) o = o.parent;
     return o;
   }
   canvas.addEventListener('pointermove', (e) => { canvas.classList.toggle('hot', !!hit(e)); });
-  canvas.addEventListener('click', (e) => { const o = hit(e); if (!o) return; if (o.userData.photo) openPhoto(o.userData.photo, o.userData.cap); else location.href = o.userData.href; });
+  canvas.addEventListener('click', (e) => { const o = hit(e); if (!o) return; if (o.userData.egg) flipButton(); else if (o.userData.photo) openPhoto(o.userData.photo, o.userData.cap); else location.href = o.userData.href; });
 
   let target = 0, cur = scrollY / innerHeight, last = performance.now(), current = -1;
   const footer = document.querySelector('footer.foot');
@@ -555,6 +606,7 @@ async function start() {
     if (narrow) camera.setViewOffset(w, h, 0, h * 0.16, w, h); else camera.setViewOffset(w, h, -w * shift, 0, w, h);
 
     bean.rotation.y = -0.3 + Math.sin(now / 1400) * 0.06;
+    eggs(now, dt);
     // seat cards flip face up as you arrive
     seatCards.forEach((c, k) => {
       const t = clamp((cur - (k + 1) + 0.75) / 0.55);

@@ -291,3 +291,35 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
 .fan .pc b{font-size:16px; margin:1px 0 0}
 .fan .ph{padding-top:30px}
 .about-panel .hl li:nth-child(4)::before{background:radial-gradient(circle, #1d7444 0 42%, #fff 43% 50%, #1d7444 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #1d7444 18deg 45deg)}
+
+/* easter egg message */
+.toast{position:fixed; z-index:60; left:50%; top:calc(84px + env(safe-area-inset-top,0px)); transform:translateX(-50%); padding:10px 20px; border-radius:999px;
+  background:#b3202c; color:#fff; font:600 15px var(--body); letter-spacing:.02em; border:2px dashed rgba(255,255,255,.7); box-shadow:0 0 0 3px #b3202c, 0 10px 30px -8px rgba(0,0,0,.6);
+  animation:toast-in .35s cubic-bezier(.2,.8,.2,1.3); transition:opacity .5s, transform .5s}
+.toast.out{opacity:0; transform:translateX(-50%) translateY(-10px)}
+@keyframes toast-in{from{opacity:0; transform:translateX(-50%) translateY(-14px) scale(.9)}}
+
+/* phones: both cards of a hand side by side, compact */
+@media (max-width:760px){
+  .hand{display:grid; grid-template-columns:1fr 1fr; gap:8px; overflow:visible; width:100%; padding:0}
+  .pcard{width:auto; max-width:none; min-height:0; padding:26px 10px 24px; border-radius:12px}
+  .pcard::after{inset:5px; border-radius:8px}
+  .pcard .corner{top:6px; left:8px; font-size:14px} .pcard .corner b{font-size:13px}
+  .pcard .corner.br{bottom:6px; right:8px}
+  .pcard .seat{margin:0 0 6px 12px; font-size:8.5px; letter-spacing:.04em; gap:4px}
+  .pcard h2{font-size:18px; margin-bottom:6px}
+  .pcard p{font-size:12px; line-height:1.45; margin-bottom:8px; display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden}
+  .pcard .label{font-size:10.5px; padding-top:7px}
+  .pcard .label dl{grid-template-columns:1fr; gap:0}
+  .pcard .label dt{font-size:8.5px; padding-top:4px}
+  .pcard.demo p{display:none}
+  .pcard .shot{margin-bottom:10px; border-radius:7px}
+  .pcard .cta{gap:6px 10px; font-size:12px}
+  .pcard .cta .btn.red{padding:7px 12px; font-size:12px; margin:2px}
+  /* About: all three photo cards across */
+  .fan{gap:8px; overflow:visible}
+  .fan .ph{width:calc((100% - 16px) / 3); padding:22px 5px 22px}
+  .fan .pc{font-size:12px; top:4px; left:6px} .fan .pc b{font-size:11px}
+  .fan .cap{font-size:10.5px; bottom:4px}
+}
+@media (max-width:760px){ .fan{overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px} .fan .ph{flex:none; scroll-snap-align:start} }
