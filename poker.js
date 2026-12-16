@@ -288,7 +288,7 @@ async function start() {
       g.clearRect(0, 0, w, h); roundRect(g, 0, 0, w, h, 40); g.fillStyle = '#f8f3ea'; g.fill();
       roundRect(g, 18, 18, w - 36, h - 36, 28); g.strokeStyle = 'rgba(179,36,63,.25)'; g.lineWidth = 3; g.stroke();
       g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
-      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText(suit, 0, 62); g.restore(); };
+      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 72px Newsreader'; g.fillText(rank, 0, 0); g.font = '76px serif'; g.fillText(suit, 0, 70); g.restore(); };
       corner(64, 70, 0); corner(w - 64, h - 70, Math.PI);
       g.font = '230px serif'; g.fillText(suit, w / 2, h / 2 - 70);
       g.fillStyle = '#17120f'; let fs = 58; g.font = `500 ${fs}px Newsreader`;
@@ -304,10 +304,10 @@ async function start() {
       roundRect(g, 18, 18, w - 36, h - 36, 28); g.strokeStyle = 'rgba(179,36,63,.25)'; g.lineWidth = 3; g.stroke();
       g.fillStyle = '#b3243f'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillStyle = color;
-      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText(suit, 0, 62); g.restore(); };
+      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 72px Newsreader'; g.fillText(rank, 0, 0); g.font = '76px serif'; g.fillText(suit, 0, 70); g.restore(); };
       corner(64, 70, 0); corner(w - 64, h - 70, Math.PI);
       // the picture, cropped to fill a frame in the middle of the card
-      const fx = 70, fy = tall ? 130 : 200, fw = w - 140, fh = tall ? 390 : Math.round((w - 140) / 1.6);
+      const fx = 112, fw = w - 224, fy = tall ? 150 : 205, fh = tall ? 360 : Math.round(fw / 1.6);
       g.save(); roundRect(g, fx, fy, fw, fh, 16); g.clip();
       g.fillStyle = '#efe7d8'; g.fillRect(fx, fy, fw, fh);
       if (img && img.width) {
@@ -384,7 +384,7 @@ async function start() {
     const roll = new THREE.InstancedMesh(chipGeo, plainChipMats[c], PER_ROLL);
     roll.castShadow = true; roll.receiveShadow = true;
     for (let k = 0; k < PER_ROLL; k++) {
-      q.setFromEuler(new THREE.Euler(Math.PI / 2, 0, k * 0.7));
+      q.setFromEuler(new THREE.Euler(Math.PI / 2, k * 0.7, 0));
       lying.compose(new THREE.Vector3(-0.7 + i * 0.28, 0.04 + CHIP_R * 0.92, -0.17 + k * (CHIP_H + 0.001)), q, one);
       roll.setMatrixAt(k, lying);
     }

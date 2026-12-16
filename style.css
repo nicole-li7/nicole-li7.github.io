@@ -219,3 +219,5 @@ main ul li:nth-child(3n)::before{background:radial-gradient(circle, #1f4fa0 0 42
 /* dice chips drawn by site.js: the SVG is the top, the box-shadow is the chip's edge */
 .chip.dice{background:none center/100% 100% no-repeat; color:transparent; font-size:0;
   box-shadow:0 1px 0 color-mix(in srgb, var(--edge) 70%, #000), 0 3px 0 color-mix(in srgb, var(--edge) 55%, #000), 0 10px 16px -4px rgba(0,0,0,.5)}
+.demo-card .corner b{font-size:21px; margin-top:2px}
+.hero-card .corner b{font-size:28px}

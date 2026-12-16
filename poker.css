@@ -285,3 +285,8 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
 /* demo screenshots are 16:10; show them whole */
 .pcard .shot{aspect-ratio:16/10; background:#f6efe2}
 .pcard .shot img{object-fit:cover; object-position:center}
+/* bigger suits in the corners of the HTML cards */
+.pcard .corner b{font-size:21px; margin-top:2px}
+.fan .pc{display:flex; flex-direction:column; align-items:center; line-height:1}
+.fan .pc b{font-size:16px; margin:1px 0 0}
+.fan .ph{padding-top:30px}
