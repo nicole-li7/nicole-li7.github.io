@@ -1,58 +1,58 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Search Algorithm Explorer by Nicole Li: A* and Minimax with alpha-beta pruning written from scratch in C++. Solve the 8-puzzle and play tic-tac-toe, Othello and chess against it in your browser.">
-<link rel="icon" href="../figures/idea.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Search Algorithm Explorer · Nicole Li</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap">
-<link rel="stylesheet" href="../style.css">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css?v=poker19">
 <style>
 .duo{display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:start}
-.puz{display:grid; grid-template-columns:repeat(3,72px); grid-template-rows:repeat(3,72px); gap:8px; padding:10px; background:var(--g2); border:3px solid var(--line); border-radius:18px; position:relative}
-.tile{position:absolute; width:72px; height:72px; display:grid; place-items:center; font:700 30px "Fredoka",sans-serif; color:#12281A; background:#fff; border:3px solid #1F3A2A; border-radius:14px; box-shadow:3px 3px 0 #1F3A2A; cursor:pointer; transition:left .18s ease, top .18s ease}
-.tile.home{background:#B4E58F}
-.tile:focus-visible{outline:3px dashed var(--g5); outline-offset:2px}
+.puz{display:grid; grid-template-columns:repeat(3,72px); grid-template-rows:repeat(3,72px); gap:8px; padding:10px; background:var(--g2); border:1px solid var(--line); border-radius:18px; position:relative}
+.tile{position:absolute; width:72px; height:72px; display:grid; place-items:center; font:700 30px "Inter Tight",sans-serif; color:#17120F; background:#fff; border:1px solid #e3d9c9; border-radius:14px; box-shadow:3px 3px 0 #17120F; cursor:pointer; transition:left .18s ease, top .18s ease}
+.tile.home{background:#BFE3CC}
+.tile:focus-visible{outline:2px solid var(--g5); outline-offset:2px}
 .bars2{display:grid; gap:8px; margin-top:16px}
-.bar2{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font:600 13.5px "Fredoka",sans-serif}
-.bar2 .track2{height:24px; background:var(--g1); border:2px solid var(--line); border-radius:8px; overflow:hidden; position:relative}
+.bar2{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font:600 13.5px "Inter Tight",sans-serif}
+.bar2 .track2{height:24px; background:var(--g1); border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative}
 .bar2 .fill{height:100%; background:var(--g4); transition:width .6s cubic-bezier(.34,1.56,.64,1)}
-.bar2 .num{position:absolute; left:8px; top:1px; font-size:12.5px; color:#12281A; white-space:nowrap}
-.ttt{display:grid; grid-template-columns:repeat(3,76px); gap:8px; padding:10px; background:var(--g2); border:3px solid var(--line); border-radius:18px}
-.ttt button{width:76px; height:76px; font:700 38px "Fredoka",sans-serif; background:#fff; color:#12281A; border:3px solid #1F3A2A; border-radius:14px; cursor:pointer}
+.bar2 .num{position:absolute; left:8px; top:1px; font-size:12.5px; color:#17120F; white-space:nowrap}
+.ttt{display:grid; grid-template-columns:repeat(3,76px); gap:8px; padding:10px; background:var(--g2); border:1px solid var(--line); border-radius:18px}
+.ttt button{width:76px; height:76px; font:700 38px "Inter Tight",sans-serif; background:#fff; color:#17120F; border:1px solid #e3d9c9; border-radius:14px; cursor:pointer}
 .ttt button:disabled{cursor:default}
-.ttt button.o{color:#3E8E2A}
+.ttt button.o{color:#B3202C}
 .ttt button.win{background:#FFE97A}
-.ttt button:focus-visible{outline:3px dashed var(--g5); outline-offset:2px}
-.msg{font:600 18px "Fredoka",sans-serif; margin:0 0 12px; min-height:1.4em}
-.b8{display:grid; grid-template-columns:repeat(8,1fr); width:368px; max-width:100%; aspect-ratio:1; padding:8px; border:3px solid var(--line); border-radius:18px; box-sizing:border-box}
+.ttt button:focus-visible{outline:2px solid var(--g5); outline-offset:2px}
+.msg{font:600 18px "Inter Tight",sans-serif; margin:0 0 12px; min-height:1.4em}
+.b8{display:grid; grid-template-columns:repeat(8,1fr); width:368px; max-width:100%; aspect-ratio:1; padding:8px; border:1px solid var(--line); border-radius:18px; box-sizing:border-box}
 .b8 button{position:relative; aspect-ratio:1; min-width:0; padding:0; border:0; margin:0; cursor:pointer; display:grid; place-items:center}
 .b8 button:disabled{cursor:default}
 .b8 button:focus-visible{outline:3px dashed #FFE97A; outline-offset:-3px; z-index:1}
-.oth{background:#3E8E2A; gap:3px}
-.oth button{background:#5FB244; border-radius:6px}
-.oth button.last{background:#8AD25F}
-.oth .disc{width:78%; height:78%; border-radius:50%; border:2px solid #12281A; box-shadow:0 2px 0 #12281A; transition:background .25s}
-.oth .disc.b{background:#12281A}
+.oth{background:#0f3a27; gap:3px}
+.oth button{background:#237a52; border-radius:6px}
+.oth button.last{background:#3b9a6c}
+.oth .disc{width:78%; height:78%; border-radius:50%; border:2px solid #17120F; box-shadow:0 2px 0 #17120F; transition:background .25s}
+.oth .disc.b{background:#17120F}
 .oth .disc.w{background:#fff}
 .oth .hint{width:24%; height:24%; border-radius:50%; background:rgba(18,40,26,.35)}
-.chs{background:#1F3A2A; gap:0; padding:6px}
-.chs button{background:#EEF9E4; font-size:clamp(22px,7.4vw,34px); line-height:1}
-.chs button.dk{background:#8AD25F}
+.chs{background:#17120F; gap:0; padding:6px}
+.chs button{background:#F3E6CF; font-size:clamp(22px,7.4vw,34px); line-height:1}
+.chs button.dk{background:#B0845C}
 .chs button.last{box-shadow:inset 0 0 0 100px rgba(255,233,122,.55)}
-.chs button.sel{box-shadow:inset 0 0 0 4px #1F3A2A, inset 0 0 0 100px rgba(255,233,122,.8)}
+.chs button.sel{box-shadow:inset 0 0 0 4px #17120F, inset 0 0 0 100px rgba(255,233,122,.8)}
 .chs button.chk{box-shadow:inset 0 0 0 100px rgba(232,93,93,.6)}
 .chs .pc{font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans",serif; pointer-events:none}
-.chs .pc.w{color:#fff; text-shadow:0 0 1px #12281A,1px 1px 0 #12281A,-1px -1px 0 #12281A,1px -1px 0 #12281A,-1px 1px 0 #12281A}
-.chs .pc.b{color:#12281A}
+.chs .pc.w{color:#fff; text-shadow:0 0 1px #17120F,1px 1px 0 #17120F,-1px -1px 0 #17120F,1px -1px 0 #17120F,-1px 1px 0 #17120F}
+.chs .pc.b{color:#17120F}
 .chs .dot{position:absolute; width:28%; height:28%; border-radius:50%; background:rgba(31,58,42,.4); pointer-events:none}
 .chs .dot.cap{width:86%; height:86%; background:none; border:4px solid rgba(31,58,42,.4); box-sizing:border-box}
-.score{display:flex; gap:10px; margin:0 0 12px; font:600 15px "Fredoka",sans-serif}
+.score{display:flex; gap:10px; margin:0 0 12px; font:600 15px "Inter Tight",sans-serif}
 .score span{display:inline-flex; align-items:center; gap:6px}
-.score i{display:inline-block; width:16px; height:16px; border-radius:50%; border:2px solid var(--line)}
+.score i{display:inline-block; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
 @media (max-width:760px){
   .duo{grid-template-columns:minmax(0,1fr); justify-items:center}
   .b8{width:100%; max-width:368px}
@@ -63,52 +63,38 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="p-road" viewBox="0 0 235 246"><image href="../figures/road.png" width="235" height="246"/></symbol>
-  <symbol id="p-present" viewBox="0 0 165 276"><image href="../figures/present.png" width="165" height="276"/></symbol>
-  <symbol id="p-idea" viewBox="0 0 127 259"><image href="../figures/idea.png" width="127" height="259"/></symbol>
-  <symbol id="p-research" viewBox="0 0 162 238"><image href="../figures/research.png" width="162" height="238"/></symbol>
-</svg>
-<div class="floaters" aria-hidden="true">
-  <span class="s1" style="left:5%;top:16%;background:var(--g3);animation-delay:-2s"></span>
-  <span class="s3" style="left:86%;top:10%;background:var(--g2);animation-delay:-1s;width:80px;height:80px"></span>
-  <span class="s2" style="left:90%;top:62%;background:var(--g4);animation-delay:-8s;width:50px;height:50px"></span>
-</div>
-<canvas id="sparkles" aria-hidden="true"></canvas>
 
-<nav class="nav" aria-label="Site">
-  <ul>
-    <li><a href="../index.html">home</a></li>
-    <li><a href="../index.html#projects">projects</a></li>
-    <li><a href="../index.html#contact">say hi</a></li>
-    <li><button class="theme" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button></li>
-  </ul>
-</nav>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../index.html">Nicole Li</a>
+    <nav class="navl" aria-label="Main">
+      <a class="hide" href="../index.html#seat-1">Projects</a><a class="hide" href="../index.html#about">About</a><a class="hide" href="../index.html#contact">Contact</a>
+      <a class="btn p sm" href="../Nicole_Li_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap">
   <header class="phero">
     <div>
-      <a class="back" href="../index.html#projects"><span class="ar">←</span> back to the sticker book</a><br>
+      <a class="back" href="../index.html#seat-3"><span class="ar">←</span> Back to the table</a><br>
       <span class="eyebrow">C++ · game AI</span>
       <h1>Search Algorithm Explorer</h1>
       <p class="plead">A* and Minimax written from scratch in C++, then pointed at a pile of puzzles and board games. I wanted to see for myself how much a good heuristic actually saves, and what it costs.</p>
       <div class="tags"><span>C++</span><span>A*</span><span>Minimax</span><span>alpha-beta pruning</span><span>game AI</span></div>
       <div class="btns">
-        <a class="btn" href="#demo">try it ✨</a>
-        <a class="btn alt" href="https://github.com/nicole-li7/astar" target="_blank" rel="noopener">A* repo</a>
-        <a class="btn alt" href="https://github.com/nicole-li7/minimax" target="_blank" rel="noopener">Minimax repo</a>
+        <a class="btn p" href="#demo">Try the demo</a>
+        <a class="btn" href="https://github.com/nicole-li7/astar" target="_blank" rel="noopener">A* repo ↗</a>
+        <a class="btn" href="https://github.com/nicole-li7/minimax" target="_blank" rel="noopener">Minimax repo ↗</a>
       </div>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="pad a"></div>
-      <div class="smk hero-smk"><svg viewBox="0 0 235 246"><use href="#p-road"/></svg></div>
-    </div>
+    <div class="hero-card" aria-hidden="true"><span class="corner">Q<b>♥</b></span><span class="pip">♥</span><span class="nm">Search Explorer</span><span class="corner br">Q<b>♥</b></span></div>
   </header>
 
   <section id="demo">
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 165 276"><use href="#p-present"/></svg></div><h2>try it</h2></div>
+    <div class="title"><h2>Try it</h2></div>
 
-    <div class="demo-card">
+    <div class="demo-card"><span class="corner" aria-hidden="true">Q<b>♦</b></span><span class="corner br" aria-hidden="true">Q<b>♦</b></span>
       <h3 class="demo-sub">A* on the 8-puzzle</h3>
       <p>Get the tiles back in order, 1 to 8. Click a tile next to the gap to slide it, or shuffle and let A* find the shortest fix. Then switch the heuristic and watch how many positions it has to look at.</p>
       <div class="duo">
@@ -131,7 +117,7 @@
       </div>
     </div>
 
-    <div class="demo-card">
+    <div class="demo-card"><span class="corner" aria-hidden="true">Q<b>♦</b></span><span class="corner br" aria-hidden="true">Q<b>♦</b></span>
       <h3 class="demo-sub">Minimax on tic-tac-toe</h3>
       <p>You're X. The computer searches every possible game from here to the end, so the best you can do is a draw. Alpha-beta pruning lets it skip branches that can't change its answer.</p>
       <div class="duo">
@@ -147,7 +133,7 @@
       </div>
     </div>
 
-    <div class="demo-card">
+    <div class="demo-card"><span class="corner" aria-hidden="true">Q<b>♦</b></span><span class="corner br" aria-hidden="true">Q<b>♦</b></span>
       <h3 class="demo-sub">Minimax on Othello</h3>
       <p>You're black and you move first. Place a disc so that it traps a line of white discs between it and another black disc, and they all flip to black. The computer looks 5 moves ahead and scores positions by where the discs sit: corners are worth a lot, the squares right next to them are a trap.</p>
       <div class="duo">
@@ -164,7 +150,7 @@
       </div>
     </div>
 
-    <div class="demo-card">
+    <div class="demo-card"><span class="corner" aria-hidden="true">Q<b>♦</b></span><span class="corner br" aria-hidden="true">Q<b>♦</b></span>
       <h3 class="demo-sub">Minimax on chess</h3>
       <p>You're white. Click a piece to see where it can go, then click a square to move it. The computer looks 4 moves ahead and counts material plus piece-square tables, a bonus or penalty for each piece on each square (knights like the centre, kings like to stay home). Castling, en passant and promotion all work.</p>
       <div class="duo">
@@ -183,7 +169,7 @@
   </section>
 
   <section>
-    <div class="title"><div class="smk" aria-hidden="true"><svg viewBox="0 0 127 259"><use href="#p-idea"/></svg></div><h2>how it works</h2></div>
+    <div class="title"><h2>How it works</h2></div>
     <div class="explain">
       <div class="note">
         <h3>One A*, five puzzles</h3>
@@ -215,13 +201,14 @@
   </section>
 
   <nav class="pnext" aria-label="More projects">
-    <a class="btn alt" href="internscout.html"><small>← previous</small>InternScout</a>
-    <a class="btn alt" href="cycle.html"><small>next →</small>Cycle</a>
+    <a href="internscout.html"><small>← Previous</small>InternScout</a>
+    <a href="cycle.html"><small>Next →</small>Cycle</a>
   </nav>
 </main>
-<footer>made with ♥ and a lot of little green coworkers · © 2026 Nicole Li</footer>
+<footer class="foot">© 2026 Nicole Li · Vancouver, BC</footer>
 
-<script src="../site.js"></script>
+<script src="../resume.js?v=3" defer></script>
+<script src="../site.js?v=poker19"></script>
 <script src="minimax-games.js"></script>
 <script>
 (function(){
@@ -516,7 +503,7 @@
       b.disabled = !legal;
       b.setAttribute('aria-label', sqName(i) + ', ' + (v === 1 ? 'black' : v === -1 ? 'white' : legal ? 'empty, legal move' : 'empty'));
     });
-    oscore.innerHTML = '<span><i style="background:#12281A"></i>black <b>' + og.count(1) + '</b></span><span><i style="background:#fff"></i>white <b>' + og.count(-1) + '</b></span>';
+    oscore.innerHTML = '<span><i style="background:#17120F"></i>black <b>' + og.count(1) + '</b></span><span><i style="background:#fff"></i>white <b>' + og.count(-1) + '</b></span>';
   }
   function oEnd(){
     if (!og.isTerminal()) return false;
