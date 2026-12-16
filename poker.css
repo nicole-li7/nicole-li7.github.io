@@ -249,3 +249,14 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
 @media (min-width:761px) and (max-width:1100px){
   .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 46px)) translateY(-100px) rotate(0deg) scale(1.4)}
 }
+/* calmer hover: a gentle lift, a short pause before it starts, no bounce */
+@media (min-width:761px){
+  .fan .ph{transition:transform .45s cubic-bezier(.25,.8,.3,1), box-shadow .45s, filter .3s; transition-delay:0s}
+  .fan .ph:hover,.fan .ph:focus-visible{transition-delay:.12s;
+    transform:translateX(calc(-50% + (var(--i) - 2.5) * 56px)) translateY(-46px) rotate(calc((var(--i) - 2.5) * 3deg)) scale(1.12);
+    box-shadow:0 30px 46px -20px rgba(0,0,0,.8)}
+  .fan:hover .ph:not(:hover){filter:brightness(.93)}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 46px)) translateY(-40px) rotate(calc((var(--i) - 2.5) * 3deg)) scale(1.1)}
+}
