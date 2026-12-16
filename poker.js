@@ -240,14 +240,14 @@ async function start() {
     g.beginPath(); g.ellipse(w / 2, h / 2, 92, 120, 0, 0, Math.PI * 2); g.fillStyle = '#f6f0e4'; g.fill();
     g.fillStyle = '#b3202c'; g.font = 'italic 600 130px Newsreader'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', w / 2, h / 2 + 6);
   });
-  function faceTex(rank, title, sub) {
+  function faceTex(rank, title, sub, suit = '♥', color = '#b3243f') {
     return canvasTex(512, 720, (g, w, h) => {
       g.clearRect(0, 0, w, h); roundRect(g, 0, 0, w, h, 40); g.fillStyle = '#f8f3ea'; g.fill();
       roundRect(g, 18, 18, w - 36, h - 36, 28); g.strokeStyle = 'rgba(179,36,63,.25)'; g.lineWidth = 3; g.stroke();
-      g.fillStyle = '#b3243f'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText('♥', 0, 62); g.restore(); };
+      g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText(suit, 0, 62); g.restore(); };
       corner(64, 70, 0); corner(w - 64, h - 70, Math.PI);
-      g.font = '230px serif'; g.fillText('♥', w / 2, h / 2 - 70);
+      g.font = '230px serif'; g.fillText(suit, w / 2, h / 2 - 70);
       g.fillStyle = '#17120f'; let fs = 58; g.font = `500 ${fs}px Newsreader`;
       while (g.measureText(title).width > w - 120 && fs > 30) { fs -= 2; g.font = `500 ${fs}px Newsreader`; }
       g.fillText(title, w / 2, h / 2 + 110);
@@ -345,8 +345,8 @@ async function start() {
   ];
   const pot = new THREE.Group();
   skills.forEach(([name, col], i) => {
-    const ringN = i < 6 ? 0 : i < 11 ? 1 : 2, idx = i < 6 ? i : i < 11 ? i - 6 : i - 11, count = [6, 5, 5][ringN];
-    const x = -0.95 + idx * (1.9 / (count - 1)), z = -0.45 + ringN * 0.4;
+    const row = i < 8 ? 0 : 1, idx = i % 8;
+    const x = -1.05 + idx * 0.3 + row * 0.15, z = -0.12 + row * 0.32;
     pot.add(stack(2 + ((i * 7) % 5), col, x, z, 0.005, chipTop(name, chipColors[col])));
   });
   table.add(pot);
@@ -358,12 +358,27 @@ async function start() {
     const a = around(seatS(k), 1.45);
     return new THREE.Vector3(a.x, 1.75, a.z);
   }
+  const BOARD_Z = -0.8;
+  const boardFaces = [
+    ['3', 'Hackathon', '3RD PLACE · UBC', '♠'],
+    ['A', 'Badminton', 'PROVINCIAL CHAMPION', '♣'],
+    ['K', 'Physics club', 'CLUB LEAD · COACH', '♠'],
+    ['★', 'Wild card', 'SKILLS', '★'],
+    ['A', 'Get in touch', 'NICOLE.LI.2025@GMAIL.COM', '♠'],
+  ];
+  const deckAt = new THREE.Vector3(-1.25, 0.14, -R + 0.62);
+  const board = boardFaces.map((f, i) => {
+    const c = card(faceTex(f[0], f[1], f[2], f[3], '#17120f'));
+    c.userData = { slot: new THREE.Vector3(-1.0 + i * 0.5, 0.012, BOARD_Z), dealAt: i < 3 ? 6 : i === 3 ? 7 : 8, order: i < 3 ? i : 0 };
+    c.visible = false; table.add(c); return c;
+  });
+
   const STOPS = [
     { pos: new THREE.Vector3(4.9, 6.6, 8.0), at: new THREE.Vector3(0.2, -0.6, 0), shift: 0.24 },
     ...[0, 1, 2, 3, 4].map(k => ({ pos: seatCam(k), at: look(k), shift: stops[k + 1].dataset.side === 'right' ? -0.25 : 0.25 })),
-    { pos: new THREE.Vector3(-0.2, 3.3, 3.3), at: new THREE.Vector3(0, 0.05, -0.1), shift: -0.2 },  // the pot
-    { pos: new THREE.Vector3(-6.6, 1.5, 1.6), at: new THREE.Vector3(0.6, -0.2, -0.2), shift: 0.22 },  // low, across the felt
-    { pos: new THREE.Vector3(0.3, 4.3, 2.3), at: new THREE.Vector3(0, -0.15, -0.3), shift: 0.18 },    // showdown, from above
+    { pos: new THREE.Vector3(-0.4, 2.7, 1.6), at: new THREE.Vector3(-0.45, -0.05, BOARD_Z), shift: 0.24 },  // the flop
+    { pos: new THREE.Vector3(1.4, 2.5, 2.2), at: new THREE.Vector3(0.25, -0.05, -0.35), shift: -0.24 },     // the turn, over the pot
+    { pos: new THREE.Vector3(0.2, 3.6, 2.2), at: new THREE.Vector3(0, -0.15, BOARD_Z + 0.15), shift: 0.2 }, // the river: the whole board
   ];
   // interpolate around the table (by angle) so the camera circles instead of cutting through it
   const cyl = (v) => ({ a: Math.atan2(v.z, v.x), r: Math.hypot(v.x, v.z), y: v.y });
@@ -435,16 +450,20 @@ async function start() {
     const w = innerWidth, h = innerHeight;
     if (narrow) camera.setViewOffset(w, h, 0, h * 0.16, w, h); else camera.setViewOffset(w, h, -w * shift, 0, w, h);
 
-    // cards: flip face up as you arrive at the seat; slide to the middle for the showdown
-    const show = ease(clamp((cur - (N - 2) - 0.15) / 0.7));
+    // seat cards flip face up as you arrive
     seatCards.forEach((c, k) => {
-      const stop = k + 1;
-      const flip = Math.max(ease(clamp((cur - stop + 0.75) / 0.55)), show);
-      const lift = Math.sin(clamp((cur - stop + 0.75) / 0.55) * Math.PI) * 0.3 * (1 - show);
-      const mid = new THREE.Vector3(-1.0 + k * 0.5, 0.02, -0.4);
-      c.position.lerpVectors(c.userData.seat, mid, show); c.position.y += lift + Math.sin(show * Math.PI) * 0.6;
-      c.rotation.y = c.userData.yaw * (1 - show) + Math.PI * show;
-      c.rotation.z = Math.PI * flip;
+      const t = clamp((cur - (k + 1) + 0.75) / 0.55);
+      c.position.copy(c.userData.seat); c.position.y += Math.sin(t * Math.PI) * 0.3;
+      c.rotation.z = Math.PI * ease(t);
+    });
+    // the board: each card slides off the deck to its slot, then turns over
+    board.forEach((c) => {
+      const u = c.userData, t0 = u.dealAt - 1.0 + u.order * 0.1;   // finished by ~0.2 before the stop
+      const slide = ease(clamp((cur - t0) / 0.35)), turn = ease(clamp((cur - t0 - 0.3) / 0.3));
+      c.visible = cur > t0;
+      c.position.lerpVectors(deckAt, u.slot, slide); c.position.y += Math.sin(slide * Math.PI) * 0.25 + Math.sin(turn * Math.PI) * 0.18;
+      c.rotation.y = 0.2 * (1 - slide) + Math.PI * slide;
+      c.rotation.z = Math.PI * turn;
     });
     demoCards.forEach((c, k) => {
       const stop = k + 1, t = clamp((cur - stop + 0.6) / 0.55);
@@ -456,7 +475,6 @@ async function start() {
       g.position.lerpVectors(g.userData.from, g.userData.to, t);
       g.position.y = Math.sin(t * Math.PI) * 0.04; // a little skid
     });
-    pot.visible = cur < N - 1.4 || show < 0.5;
 
     // panels
     const near = Math.round(cur);
