@@ -1,4 +1,4 @@
-// shared by every page: resume viewer and copy-email button
+// shared by every page: resume viewer, copy-email button, scroll motion
 (function(){
   var dlg = document.getElementById('resumeDlg');
   if(dlg && dlg.showModal){
@@ -17,5 +17,72 @@
       function select(){ var r = document.createRange(); r.selectNodeContents(copy.previousElementSibling); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
       try{ navigator.clipboard.writeText(addr).then(done, select); }catch(e){ select(); }
     });
+  }
+
+  // ---- scroll motion ----
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement;
+
+  // split the home headline into words so they can rise one after another
+  var h1 = document.querySelector('.hero h1');
+  if(h1){
+    var i = 0;
+    (function split(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = part; frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if(n.nodeType === 1){ split(n); }
+      });
+    })(h1);
+  }
+
+  // things that fade up as they scroll into view; siblings in a group are staggered
+  var groups = [
+    '.hero .eyebrow, .hero .lede, .hero .btns, .hero .label',
+    '.phero > *',
+    '.feat', '.row', '.skills > div', '.about > div > p', '.hl li', '.contact', '.demo-card', '.demo-note', '.note', '.pnext'
+  ];
+  var targets = [];
+  groups.forEach(function(sel){
+    var els = document.querySelectorAll(sel);
+    els.forEach(function(el, k){
+      el.classList.add('rv');
+      var stagger = el.matches('.hero *, .phero > *') ? 150 + k * 90 : (k % 3) * 80;
+      el.style.setProperty('--d', stagger + 'ms');
+      targets.push(el);
+    });
+  });
+  document.querySelectorAll('.sh, .title').forEach(function(el){ targets.push(el); });
+  if(h1) targets.push(h1);
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.12});
+  root.classList.add('motion');
+  targets.forEach(function(el){ io.observe(el); });
+  // never leave anything hidden if the observer is slow to fire
+  setTimeout(function(){ targets.forEach(function(el){ var r = el.getBoundingClientRect(); if(r.top < innerHeight && r.bottom > 0) el.classList.add('seen'); }); }, 1200);
+
+  // parallax: elements with data-speed drift at a different pace from the page
+  var movers = Array.prototype.slice.call(document.querySelectorAll('[data-speed]'));
+  if(movers.length && matchMedia('(min-width: 761px)').matches){
+    var ticking = false;
+    function update(){
+      ticking = false;
+      movers.forEach(function(el){
+        var r = el.parentElement.getBoundingClientRect();
+        var offset = (r.top + r.height / 2) - innerHeight / 2;
+        el.style.transform = 'translate3d(0,' + (offset * parseFloat(el.dataset.speed)).toFixed(1) + 'px,0)';
+      });
+    }
+    addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+    addEventListener('resize', update);
+    update();
   }
 })();

@@ -182,3 +182,14 @@ input[type=range]{accent-color:var(--acc)}
 /* in the project demos, a plain .btn is the main action and .btn.alt the secondary one */
 .demo-card .btn:not(.alt){background:var(--acc); border-color:var(--acc); color:#fff}
 .demo-card .btn:not(.alt):hover{filter:brightness(1.07)}
+
+/* ---------- scroll motion (site.js adds .motion only when the browser supports it and motion is allowed) ---------- */
+.motion .rv{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0ms)}
+.motion .rv.seen{opacity:1; transform:none}
+.motion .sh,.motion .title{border-top-color:transparent; position:relative}
+.motion .sh::before,.motion .title::before{content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:var(--ink); transform:scaleX(0); transform-origin:left; transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.motion .sh.seen::before,.motion .title.seen::before{transform:scaleX(1)}
+.motion .hero h1 .w{display:inline-block; opacity:0; transform:translateY(.45em); transition:opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:calc(120ms + var(--i) * 70ms)}
+.motion .hero h1.seen .w{opacity:1; transform:none}
+[data-speed]{will-change:transform}
+.motion [data-speed].rv{transform:none; transition:opacity .9s ease; transition-delay:var(--d,0ms)}
