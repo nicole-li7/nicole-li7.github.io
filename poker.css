@@ -323,3 +323,25 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
   .fan .cap{font-size:10.5px; bottom:4px}
 }
 @media (max-width:760px){ .fan{overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px} .fan .ph{flex:none; scroll-snap-align:start} }
+/* iPhone Safari enlarges text in narrow columns; keep the sizes we set */
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+
+/* phones: both cards of a hand are real playing cards, same size, 5:7 */
+@media (max-width:760px){
+  .hand{grid-template-columns:1fr 1fr; align-items:stretch}
+  .pcard{aspect-ratio:5/7; overflow:hidden; display:flex; flex-direction:column; padding:24px 10px 22px}
+  .pcard .seat{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; flex:none}
+  .pcard h2{flex:none; font-size:17px; line-height:1.1}
+  .pcard p{-webkit-line-clamp:4; font-size:11.5px; flex:none}
+  .pcard .label{margin-top:auto; flex:none}
+  .pcard .label dd{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:10.5px}
+  .pcard .label dt{padding-top:3px}
+  .pcard.demo .shot{flex:none; aspect-ratio:16/10}
+  .pcard.demo .cta{margin-top:auto; flex-direction:column; align-items:flex-start; gap:4px}
+  .pcard .cta .btn.red{padding:6px 11px; font-size:11.5px}
+  .pcard .cta a:not(.btn){font-size:11.5px}
+}
+@media (max-width:760px){
+  .pcard h2 .opt{display:none}
+  .pcard .cta a:not(.btn) ~ a:not(.btn){display:none}
+}
