@@ -254,6 +254,32 @@ async function start() {
       g.fillStyle = 'rgba(23,18,15,.6)'; g.font = '500 24px "JetBrains Mono"'; g.fillText(sub, w / 2, h / 2 + 168);
     });
   }
+  function demoTex(rank, img) {
+    return canvasTex(512, 720, (g, w, h) => {
+      g.clearRect(0, 0, w, h); roundRect(g, 0, 0, w, h, 40); g.fillStyle = '#f8f3ea'; g.fill();
+      roundRect(g, 18, 18, w - 36, h - 36, 28); g.strokeStyle = 'rgba(179,36,63,.25)'; g.lineWidth = 3; g.stroke();
+      g.fillStyle = '#b3243f'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText('♦', 0, 62); g.restore(); };
+      corner(64, 70, 0); corner(w - 64, h - 70, Math.PI);
+      // the screenshot, cropped to fill a frame in the middle of the card
+      const fx = 70, fy = 175, fw = w - 140, fh = 300;
+      g.save(); roundRect(g, fx, fy, fw, fh, 16); g.clip();
+      g.fillStyle = '#efe7d8'; g.fillRect(fx, fy, fw, fh);
+      if (img && img.width) {
+        const sc = Math.max(fw / img.width, fh / img.height), dw = img.width * sc, dh = img.height * sc;
+        g.drawImage(img, fx + (fw - dw) / 2, fy, dw, dh);
+      }
+      g.restore();
+      roundRect(g, fx, fy, fw, fh, 16); g.strokeStyle = 'rgba(23,18,15,.18)'; g.lineWidth = 2; g.stroke();
+      g.fillStyle = '#17120f'; g.font = '500 54px Newsreader'; g.fillText('Demo', w / 2, 540);
+      g.fillStyle = '#b3243f'; g.font = '500 24px "JetBrains Mono"'; g.fillText('CLICK TO PLAY →', w / 2, 595);
+    });
+  }
+  const shots = await Promise.all(['lifetracker', 'internscout', 'search', 'cycle', 'robots'].map(n => new Promise(res => {
+    const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'images/' + n + '.png';
+  })));
+  const pages = ['lifetracker', 'internscout', 'search', 'cycle', 'robots'].map(n => 'projects/' + n + '.html');
+
   const backMat = new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.5, transparent: true, alphaTest: 0.5 });
   const edgeMat = flat(0xf3ece0, { roughness: 0.6 });
   function card(front) {
@@ -270,24 +296,30 @@ async function start() {
     ['J', 'Cycle', 'C++20 · OFFLINE'],
     ['10', 'Robot Router', 'PYTHON · HACKATHON'],
   ];
-  const seatCards = [];
-  const seatChipColors = [['red', 'black'], ['black', 'white'], ['green', 'red'], ['white', 'black'], ['red', 'green']];
+  const seatCards = [], demoCards = [], allIns = [];
+  const seatChipColors = [['red', 'black', 'green'], ['black', 'white', 'red'], ['green', 'red', 'white'], ['white', 'black', 'green'], ['red', 'green', 'black']];
   for (let k = 0; k < SEATS; k++) {
     const s = seatS(k);
     const cardAt = around(s, -0.62), chairAt = around(s, 1.25), cup = around(s + 0.035, 0.48);
     const face = card(faceTex(...projects[k]));
     const yaw = Math.atan2(-cardAt.nx, -cardAt.nz); // face the seat's player
-    face.userData = { seat: new THREE.Vector3(cardAt.x, 0.02, cardAt.z), yaw };
+    face.userData = { seat: new THREE.Vector3(cardAt.x, 0.02, cardAt.z), yaw, href: pages[k] };
     face.position.copy(face.userData.seat); face.rotation.y = yaw;
     table.add(face); seatCards.push(face);
-    // a second, face-down hole card beside it
-    const hole = card(backTex);
+    // the second hole card: the demo (same rank, diamonds), flips just after the first
+    const demo = card(demoTex(projects[k][0], shots[k]));
     const side = new THREE.Vector3(-cardAt.nz, 0, cardAt.nx).multiplyScalar(0.5);
-    hole.position.set(cardAt.x + side.x, 0.012, cardAt.z + side.z); hole.rotation.y = yaw + 0.12; table.add(hole);
-    // chips in front of the seat
-    const ch = around(s - 0.03, -0.25), ch2 = around(s - 0.05, -0.32);
-    table.add(stack(6 + (k % 3) * 2, seatChipColors[k][0], ch.x, ch.z));
-    table.add(stack(3 + k % 2 * 3, seatChipColors[k][1], ch2.x, ch2.z));
+    demo.userData = { seat: new THREE.Vector3(cardAt.x + side.x, 0.012, cardAt.z + side.z), yaw: yaw + 0.1, href: pages[k] };
+    demo.position.copy(demo.userData.seat); demo.rotation.y = demo.userData.yaw; table.add(demo); demoCards.push(demo);
+    // all in: the player's whole stack, shoved toward the pot as you arrive at the seat
+    const allIn = new THREE.Group();
+    const cols = seatChipColors[k];
+    [[-0.15, 0, 11], [0.15, 0, 9], [0, 0.26, 13], [-0.3, 0.26, 7], [0.3, 0.26, 8], [0.0, -0.26, 6]].forEach(([dx, dz, n], i) => {
+      allIn.add(stack(n + (k % 3), cols[i % 3], dx, dz));
+    });
+    const from = around(s - 0.075, -0.32), to = around(s - 0.03, -1.3);
+    allIn.userData = { from: new THREE.Vector3(from.x, 0, from.z), to: new THREE.Vector3(to.x, 0, to.z) };
+    allIn.rotation.y = yaw; allIn.position.copy(allIn.userData.from); table.add(allIn); allIns.push(allIn);
     // chair and cup holder
     const c = chair(); c.position.set(chairAt.x, 0, chairAt.z); c.rotation.y = Math.atan2(-chairAt.nx, -chairAt.nz); scene.add(c); // local +z faces the table
     const cp = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.02, 8), cupMat); cp.position.set(cup.x, 0.135, cup.z); table.add(cp);
@@ -328,10 +360,10 @@ async function start() {
   }
   const STOPS = [
     { pos: new THREE.Vector3(4.9, 6.6, 8.0), at: new THREE.Vector3(0.2, -0.6, 0), shift: 0.24 },
-    ...[0, 1, 2, 3, 4].map(k => ({ pos: seatCam(k), at: look(k), shift: stops[k + 1].dataset.side === 'right' ? -0.2 : 0.2 })),
+    ...[0, 1, 2, 3, 4].map(k => ({ pos: seatCam(k), at: look(k), shift: stops[k + 1].dataset.side === 'right' ? -0.25 : 0.25 })),
     { pos: new THREE.Vector3(-0.2, 3.3, 3.3), at: new THREE.Vector3(0, 0.05, -0.1), shift: -0.2 },  // the pot
     { pos: new THREE.Vector3(-6.6, 1.5, 1.6), at: new THREE.Vector3(0.6, -0.2, -0.2), shift: 0.22 },  // low, across the felt
-    { pos: new THREE.Vector3(0.3, 4.4, 2.7), at: new THREE.Vector3(0, -0.15, 0.2), shift: 0.18 },    // showdown, from above
+    { pos: new THREE.Vector3(0.3, 4.3, 2.3), at: new THREE.Vector3(0, -0.15, -0.3), shift: 0.18 },    // showdown, from above
   ];
   // interpolate around the table (by angle) so the camera circles instead of cutting through it
   const cyl = (v) => ({ a: Math.atan2(v.z, v.x), r: Math.hypot(v.x, v.z), y: v.y });
@@ -374,6 +406,19 @@ async function start() {
   }
   size(); addEventListener('resize', size);
 
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  const clickable = seatCards.concat(demoCards);
+  function hit(e) {
+    const r = canvas.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const h = ray.intersectObjects(clickable, true)[0];
+    let o = h && h.object; while (o && !(o.userData && o.userData.href)) o = o.parent;
+    return o;
+  }
+  canvas.addEventListener('pointermove', (e) => { canvas.classList.toggle('hot', !!hit(e)); });
+  canvas.addEventListener('click', (e) => { const o = hit(e); if (o) location.href = o.userData.href; });
+
   let target = 0, cur = scrollY / innerHeight, last = performance.now(), current = -1;
   const footer = document.querySelector('footer.foot');
   function frame(now) {
@@ -396,10 +441,20 @@ async function start() {
       const stop = k + 1;
       const flip = Math.max(ease(clamp((cur - stop + 0.75) / 0.55)), show);
       const lift = Math.sin(clamp((cur - stop + 0.75) / 0.55) * Math.PI) * 0.3 * (1 - show);
-      const mid = new THREE.Vector3(-1.0 + k * 0.5, 0.02, 0.15);
+      const mid = new THREE.Vector3(-1.0 + k * 0.5, 0.02, -0.4);
       c.position.lerpVectors(c.userData.seat, mid, show); c.position.y += lift + Math.sin(show * Math.PI) * 0.6;
       c.rotation.y = c.userData.yaw * (1 - show) + Math.PI * show;
       c.rotation.z = Math.PI * flip;
+    });
+    demoCards.forEach((c, k) => {
+      const stop = k + 1, t = clamp((cur - stop + 0.6) / 0.55);
+      c.rotation.z = Math.PI * ease(t);
+      c.position.copy(c.userData.seat); c.position.y += Math.sin(t * Math.PI) * 0.3;
+    });
+    allIns.forEach((g, k) => {
+      const t = ease(clamp((cur - (k + 1) + 0.95) / 0.6));
+      g.position.lerpVectors(g.userData.from, g.userData.to, t);
+      g.position.y = Math.sin(t * Math.PI) * 0.04; // a little skid
     });
     pot.visible = cur < N - 1.4 || show < 0.5;
 
