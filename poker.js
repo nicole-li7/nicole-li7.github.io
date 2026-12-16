@@ -15,6 +15,18 @@ if (copy) copy.addEventListener('click', () => {
   try { navigator.clipboard.writeText(addr).then(() => { copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy', 1500); }, sel); } catch (e) { sel(); }
 });
 
+// photo viewer for the About photos (and for Bean on the table)
+const lb = document.getElementById('lightbox');
+function openPhoto(src, cap) {
+  if (!lb || !lb.showModal) { window.open(src, '_blank'); return; }
+  lb.querySelector('img').src = src; lb.querySelector('img').alt = cap; lb.querySelector('p').textContent = cap; lb.showModal();
+}
+if (lb) {
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+}
+document.querySelectorAll('.fan .ph').forEach(b => b.addEventListener('click', () => openPhoto(b.dataset.full, b.dataset.cap)));
+
 function webglOK() {
   try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; }
 }
@@ -282,7 +294,7 @@ async function start() {
   const shots = await Promise.all(['lifetracker', 'internscout', 'search', 'cycle', 'robots'].map(n => new Promise(res => {
     const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'images/' + n + '.png';
   })));
-  const photos = await Promise.all(['matcha.jpg', 'images/about-badminton.jpg', 'arena.jpg'].map(src => new Promise(res => {
+  const photos = await Promise.all(['matcha.jpg', 'images/bean-sit.jpg', 'arena.jpg'].map(src => new Promise(res => {
     const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
   })));
   const pages = ['lifetracker', 'internscout', 'search', 'cycle', 'robots'].map(n => 'projects/' + n + '.html');
@@ -341,7 +353,7 @@ async function start() {
   for (let i = 0; i < 14; i++) { const d = card(backTex); d.position.set(-1.25, 0.008 + i * CT, -R + 0.62); d.rotation.y = 0.2; table.add(d); }
   const dbTex = canvasTex(256, 256, (g, w) => { g.fillStyle = '#f6f0e4'; g.beginPath(); g.arc(w / 2, w / 2, w / 2, 0, 7); g.fill(); g.fillStyle = '#17120f'; g.font = 'italic 600 120px Newsreader'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', w / 2, w / 2 + 6); g.font = '500 22px "JetBrains Mono"'; g.fillText('DEALER', w / 2, w / 2 + 84); });
   const button = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 12), [flat(0xf6f0e4), new THREE.MeshStandardMaterial({ map: dbTex, roughness: 0.5 }), flat(0xf6f0e4)]));
-  button.position.set(1.15, 0.03, -R + 0.75); table.add(button);
+  button.position.set(1.7, 0.03, -R + 0.8); table.add(button);
   const dealerChair = chair(); const dc = around(0, 1.25); dealerChair.position.set(dc.x, 0, dc.z); dealerChair.rotation.y = 0; scene.add(dealerChair);
 
   // the pot: skill chips, each top chip printed with a skill
@@ -369,7 +381,7 @@ async function start() {
   const RED = '#b3243f', BLACK = '#17120f';
   const boardTex = [
     picTex({ rank: '3', suit: '♦', color: RED, img: photos[0], title: 'Matcha break', tall: true }),
-    picTex({ rank: 'A', suit: '♣', color: BLACK, img: photos[1], title: 'Badminton', tall: true }),
+    picTex({ rank: 'A', suit: '♣', color: BLACK, img: photos[1], title: 'Bean', tall: true }),
     picTex({ rank: '9', suit: '♥', color: RED, img: photos[2], title: 'Concert night', tall: true }),
     faceTex('7', 'Skills', 'C++ · SWIFT · PYTHON · JAVA', '♠', BLACK),
     faceTex('A', 'Get in touch', 'NICOLE.LI.2025@GMAIL.COM', '♠', BLACK),
@@ -381,10 +393,38 @@ async function start() {
     c.visible = false; table.add(c); return c;
   });
 
+  function makeBean() {
+    const g = new THREE.Group();
+    const fur = flat(0xe39a55, { roughness: 0.9 }), furLight = flat(0xf0b77a, { roughness: 0.9 });
+    const white = flat(0xf5eee4, { roughness: 0.9 }), pink = flat(0xe97fa3, { roughness: 0.5 }), dark = flat(0x1b140f, { roughness: 0.3 });
+    const ball = (r, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = shadow(new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mat)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); g.add(m); return m; };
+    ball(0.3, fur, 0, 0.3, 0, 1.0, 1.15, 1.05);              // body, sitting
+    ball(0.17, white, 0, 0.38, 0.22, 1, 1.25, 0.6);         // white chest
+    ball(0.11, fur, -0.13, 0.08, 0.2, 1, 0.7, 1.3); ball(0.11, fur, 0.13, 0.08, 0.2, 1, 0.7, 1.3); // front paws
+    ball(0.075, white, -0.13, 0.05, 0.3, 1, 0.7, 1); ball(0.075, white, 0.13, 0.05, 0.3, 1, 0.7, 1);
+    const head = ball(0.22, fur, 0, 0.78, 0.07, 1.1, 0.95, 1);
+    ball(0.1, furLight, 0, 0.72, 0.24, 1.3, 0.8, 0.7);      // muzzle
+    ball(0.025, pink, 0, 0.76, 0.3);                        // nose
+    ball(0.035, dark, -0.085, 0.83, 0.24); ball(0.035, dark, 0.085, 0.83, 0.24);  // eyes
+    for (const x of [-0.13, 0.13]) {                        // ears
+      const ear = shadow(new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.15, 4), fur)); ear.position.set(x, 1.0, 0.04); ear.rotation.z = -x * 1.6; g.add(ear);
+      const inner = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.09, 4), pink); inner.position.set(x * 0.97, 0.99, 0.08); inner.rotation.z = -x * 1.6; g.add(inner);
+    }
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.028, 4, 12), pink); collar.position.set(0, 0.6, 0.06); collar.rotation.x = Math.PI / 2 + 0.25; g.add(collar);
+    const tag = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.01, 8), flat(0xd6b46a, { metalness: .6, roughness: .3 })); tag.position.set(0, 0.52, 0.22); tag.rotation.x = Math.PI / 2; g.add(tag);
+    const tailCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.08, -0.25), new THREE.Vector3(0.25, 0.04, -0.18), new THREE.Vector3(0.36, 0.05, 0.08), new THREE.Vector3(0.3, 0.08, 0.26)]);
+    g.add(shadow(new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 8, 0.05, 5), fur)));
+    g.userData = { photo: 'images/bean-sit.jpg', cap: 'Bean' };
+    return g;
+  }
+  const bean = makeBean();
+  bean.position.set(0.85, 0, -1.22); bean.rotation.y = -0.25; bean.scale.setScalar(0.62);
+  table.add(bean);
+
   const STOPS = [
     { pos: new THREE.Vector3(4.9, 6.6, 8.0), at: new THREE.Vector3(0.2, -0.6, 0), shift: 0.24 },
     ...[0, 1, 2, 3, 4].map(k => ({ pos: seatCam(k), at: look(k), shift: stops[k + 1].dataset.side === 'right' ? -0.25 : 0.25 })),
-    { pos: new THREE.Vector3(-0.4, 2.7, 1.6), at: new THREE.Vector3(-0.45, -0.05, BOARD_Z), shift: 0.24 },  // the flop
+    { pos: new THREE.Vector3(0.25, 3.0, 2.25), at: new THREE.Vector3(0.1, -0.1, BOARD_Z - 0.1), shift: 0.16 },  // the flop, with Bean
     { pos: new THREE.Vector3(1.4, 2.5, 2.2), at: new THREE.Vector3(0.25, -0.05, -0.35), shift: -0.24 },     // the turn, over the pot
     { pos: new THREE.Vector3(0.2, 3.6, 2.2), at: new THREE.Vector3(0, -0.15, BOARD_Z + 0.15), shift: 0.2 }, // the river: the whole board
   ];
@@ -430,17 +470,17 @@ async function start() {
   size(); addEventListener('resize', size);
 
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-  const clickable = seatCards.concat(demoCards);
+  const clickable = seatCards.concat(demoCards, [bean]);
   function hit(e) {
     const r = canvas.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
     const h = ray.intersectObjects(clickable, true)[0];
-    let o = h && h.object; while (o && !(o.userData && o.userData.href)) o = o.parent;
+    let o = h && h.object; while (o && !(o.userData && (o.userData.href || o.userData.photo))) o = o.parent;
     return o;
   }
   canvas.addEventListener('pointermove', (e) => { canvas.classList.toggle('hot', !!hit(e)); });
-  canvas.addEventListener('click', (e) => { const o = hit(e); if (o) location.href = o.userData.href; });
+  canvas.addEventListener('click', (e) => { const o = hit(e); if (!o) return; if (o.userData.photo) openPhoto(o.userData.photo, o.userData.cap); else location.href = o.userData.href; });
 
   let target = 0, cur = scrollY / innerHeight, last = performance.now(), current = -1;
   const footer = document.querySelector('footer.foot');
@@ -458,6 +498,7 @@ async function start() {
     const w = innerWidth, h = innerHeight;
     if (narrow) camera.setViewOffset(w, h, 0, h * 0.16, w, h); else camera.setViewOffset(w, h, -w * shift, 0, w, h);
 
+    bean.rotation.y = -0.25 + Math.sin(now / 1400) * 0.06;
     // seat cards flip face up as you arrive
     seatCards.forEach((c, k) => {
       const t = clamp((cur - (k + 1) + 0.75) / 0.55);

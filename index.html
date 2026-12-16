@@ -142,20 +142,32 @@
     </div>
   </section>
 
-  <section class="stop" id="about" data-side="left" data-name="About">
-    <div class="panel">
-      <h2>About me</h2>
-      <div class="photos">
-        <figure class="ph"><span class="pc r">3<b>♦</b></span><img src="matcha.jpg" alt="Nicole drinking a matcha outside a café" loading="lazy"><figcaption>Matcha break</figcaption></figure>
-        <figure class="ph"><span class="pc">A<b>♣</b></span><img src="images/about-badminton.jpg" alt="Nicole playing badminton" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph-empty',textContent:'Photo coming soon'}))"><figcaption>Badminton</figcaption></figure>
-        <figure class="ph"><span class="pc r">9<b>♥</b></span><img src="arena.jpg" alt="Nicole at a concert in an arena" loading="lazy"><figcaption>Concert night</figcaption></figure>
+  <section class="stop about-stop" id="about" data-side="left" data-name="About">
+    <div class="about-wrap">
+      <div class="fan" aria-label="Photos">
+        <button class="ph" type="button" style="--i:0" data-full="images/me-selfie.jpg" data-cap="Me"><span class="pc r">Q<b>♥</b></span><img src="images/me-selfie.jpg" alt="Nicole taking a selfie" loading="lazy"><span class="cap">Me</span></button>
+        <button class="ph" type="button" style="--i:1" data-full="matcha.jpg" data-cap="Matcha break"><span class="pc r">3<b>♦</b></span><img src="matcha.jpg" alt="Nicole drinking a matcha outside a café" loading="lazy"><span class="cap">Matcha break</span></button>
+        <button class="ph" type="button" style="--i:2" data-full="images/bean-sit.jpg" data-cap="Bean"><span class="pc ">A<b>♣</b></span><img src="images/bean-sit.jpg" alt="Bean, an orange cat with a pink collar, looking at the camera" loading="lazy"><span class="cap">Bean</span></button>
+        <button class="ph" type="button" style="--i:3" data-full="arena.jpg" data-cap="Concert night"><span class="pc r">9<b>♥</b></span><img src="arena.jpg" alt="Nicole at a concert in an arena" loading="lazy"><span class="cap">Concert night</span></button>
+        <button class="ph" type="button" style="--i:4" data-full="images/me-elevator.jpg" data-cap="Me again"><span class="pc ">K<b>♠</b></span><img src="images/me-elevator.jpg" alt="Nicole taking a mirror selfie in an elevator" loading="lazy"><span class="cap">Me again</span></button>
+        <button class="ph" type="button" style="--i:5" data-full="images/bean-belly.jpg" data-cap="Bean, belly up"><span class="pc ">J<b>♣</b></span><img src="images/bean-belly.jpg" alt="Bean lying belly up on the carpet" loading="lazy"><span class="cap">Bean, belly up</span></button>
       </div>
-      <p>I learn best by building things I'd actually use. Most of my projects started with a small problem in my own life. I'm studying computer science at UBC in Vancouver, class of 2029.</p>
-      <ul class="hl">
-        <li><span>Hackathon</span>3rd place overall, UBC Amazon Robotics Hackathon</li>
-        <li><span>Badminton</span>Provincial junior champion. Coached camps of 25+ kids at Shuttlesport Badminton Academy.</li>
-        <li><span>Leadership</span>Led my high school physics club and coached our team at the UBC Physics Olympics.</li>
-      </ul>
+      <div class="panel about-panel">
+        <h2>About me</h2>
+        <p>I learn best by building things I'd actually use. Most of my projects started with a small problem in my own life. I'm studying computer science at UBC in Vancouver, class of 2029.</p>
+        <ul class="hl">
+          <li><span>Badminton</span>National badminton player and junior provincial B champion. Coached camps of 25+ kids at Shuttlesport Badminton Academy.</li>
+          <li><span>Hackathon</span>3rd place overall, UBC Amazon Robotics Hackathon</li>
+          <li><span>Leadership</span>Led my high school physics club and coached our team at the UBC Physics Olympics.</li>
+        </ul>
+        <p class="sub">Off the table</p>
+        <dl class="facts">
+          <dt>Plays</dt><dd><span class="fchip">Valorant</span><span class="fchip b">Brawl Stars</span></dd>
+          <dt>Eats</dt><dd><span class="fchip w">Pasta, any kind</span><span class="fchip">Dovetail is the best</span></dd>
+          <dt>Listens to</dt><dd><span class="fchip b">Billy Joel</span><span class="fchip">Daniel Caesar</span><span class="fchip w">Phoebe Bridgers</span><span class="fchip bl">Calvin Harris</span></dd>
+          <dt>Lives with</dt><dd><span class="fchip">Bean, my orange cat</span></dd>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -188,6 +200,8 @@
 
 <div id="scroller" aria-hidden="true"></div>
 <footer class="foot">© 2026 Nicole Li · Vancouver, BC</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo"><img alt=""><p></p><button type="button" class="btn sm" id="lbClose">Close</button></dialog>
 
 <script type="module" src="poker.js?v=poker3"></script>
 </body>

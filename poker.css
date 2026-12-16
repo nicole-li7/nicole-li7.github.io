@@ -178,3 +178,62 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
 .ph .ph-empty{display:grid; place-items:center; background:#efe7d8; font:500 9.5px var(--mono); color:rgba(23,18,15,.5); text-align:center; padding:6px; text-transform:uppercase; letter-spacing:.05em}
 .ph figcaption{font:500 12.5px var(--display); text-align:center; margin-top:5px}
 @media (max-width:760px){ .photos{gap:8px} .ph figcaption{font-size:11.5px} }
+
+/* ---------- About: a fanned hand of photos beside the text ---------- */
+.about-wrap{display:flex; align-items:center; gap:34px; max-width:100%}
+.fan{position:relative; flex:none; width:400px; height:330px}
+.fan .ph{all:unset; box-sizing:border-box; position:absolute; left:50%; bottom:0; width:150px; padding:22px 8px 30px; background:#f8f3ea; border-radius:12px; cursor:pointer;
+  box-shadow:0 18px 30px -14px rgba(0,0,0,.75); transform-origin:50% 120%;
+  transform:translateX(-50%) rotate(calc((var(--i) - 2.5) * 11deg)); transition:transform .35s cubic-bezier(.2,.7,.2,1), z-index 0s}
+.fan .ph:hover,.fan .ph:focus-visible{transform:translateX(-50%) rotate(calc((var(--i) - 2.5) * 11deg)) translateY(-34px); z-index:10; outline:none}
+.fan .ph:focus-visible{box-shadow:0 0 0 3px var(--gold), 0 18px 30px -14px rgba(0,0,0,.75)}
+.fan .ph img{display:block; width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:7px}
+.fan .pc{position:absolute; top:5px; left:9px; font:600 14px/1 var(--display); color:#17120f}
+.fan .pc b{font:400 11px serif; margin-left:1px}
+.fan .pc.r{color:#b3202c}
+.fan .cap{position:absolute; left:0; right:0; bottom:7px; text-align:center; font:500 13px var(--display); color:#17120f}
+.about-panel{max-width:480px}
+.about-panel .hl li{grid-template-columns:22px 86px 1fr}
+.about-panel .hl li::before{content:""; width:15px; height:15px; border-radius:50%; margin-top:3px;
+  background:radial-gradient(circle, #b3202c 0 42%, #fff 43% 50%, #b3202c 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #b3202c 18deg 45deg)}
+.about-panel .hl li:nth-child(2)::before{background:radial-gradient(circle, #1c1c1f 0 42%, #fff 43% 50%, #1c1c1f 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #1c1c1f 18deg 45deg)}
+.about-panel .hl li:nth-child(3)::before{background:radial-gradient(circle, #1f4fa0 0 42%, #fff 43% 50%, #1f4fa0 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #1f4fa0 18deg 45deg)}
+.about-panel .sub{margin-top:14px}
+.facts{margin:0; display:grid; grid-template-columns:auto 1fr; gap:8px 12px; align-items:center}
+.facts dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--cream-mute)}
+.facts dd{margin:0; display:flex; flex-wrap:wrap; gap:7px}
+/* fun facts and skills are chips: pill shape with the striped edge */
+.fchip,.chipset span{--c:#b3202c; display:inline-flex; align-items:center; font-size:12.5px; font-weight:500; color:#fff; background:var(--c);
+  border:2px dashed rgba(255,255,255,.8); border-radius:999px; padding:2px 11px; box-shadow:0 0 0 2px var(--c), 0 3px 0 2px rgba(0,0,0,.4); margin:2px}
+.fchip.b{--c:#1c1c1f} .fchip.bl{--c:#1f4fa0} .fchip.w{--c:#efe9dc; color:#17120f; border-color:rgba(179,32,44,.75)}
+.chipset span:nth-child(4n+2){--c:#1c1c1f} .chipset span:nth-child(4n+3){--c:#efe9dc; color:#17120f; border-color:rgba(179,32,44,.75)} .chipset span:nth-child(4n+4){--c:#1f4fa0}
+.chipset span b{display:none}
+.chipset{gap:8px}
+
+.lightbox{border:0; padding:14px 14px 16px; border-radius:16px; background:#f8f3ea; color:#17120f; max-width:min(92vw,520px); box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.lightbox::backdrop{background:rgba(10,12,11,.7); backdrop-filter:blur(4px)}
+.lightbox img{display:block; max-width:100%; max-height:72vh; border-radius:10px; margin:0 auto}
+.lightbox p{margin:10px 2px 10px; font:500 18px var(--display); text-align:center}
+.lightbox .btn{display:flex; margin:0 auto; color:#17120f; border-color:rgba(23,18,15,.25); background:#fff}
+
+/* long panels scroll inside themselves rather than running off the screen */
+.three .stop .panel{max-height:calc(100svh - 130px); overflow:auto; overscroll-behavior:contain}
+
+@media (max-width:1100px){ .fan{width:330px; height:290px} .fan .ph{width:124px} }
+@media (max-width:760px){
+  .about-wrap{flex-direction:column; align-items:stretch; gap:12px; width:100%}
+  .fan{width:100%; height:auto; display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 8px}
+  .fan .ph{position:relative; left:auto; bottom:auto; flex:none; width:112px; transform:none; scroll-snap-align:start; padding:18px 6px 24px}
+  .fan .ph:hover{transform:none}
+  .fan .cap{font-size:11px; bottom:5px}
+  .three .stop.about-stop .panel{max-height:46svh}
+}
+/* desktop: text on the left, the photo hand dealt onto the bottom right of the table */
+@media (min-width:761px){
+  .three .about-stop{align-items:flex-start; padding-top:110px}
+  .three .about-stop .fan{position:absolute; right:max(40px,5vw); bottom:max(28px,5vh); width:460px; height:300px}
+  .fan .ph{width:136px; transform:translateX(calc(-50% + (var(--i) - 2.5) * 56px)) rotate(calc((var(--i) - 2.5) * 7deg))}
+  .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 56px)) rotate(calc((var(--i) - 2.5) * 7deg)) translateY(-40px)}
+  .about-panel{max-width:460px}
+}
+@media (min-width:761px) and (max-width:1100px){ .three .about-stop .fan{width:380px; height:260px} .fan .ph{width:112px; transform:translateX(calc(-50% + (var(--i) - 2.5) * 46px)) rotate(calc((var(--i) - 2.5) * 7deg))} }
