@@ -9,27 +9,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css?v=poker3">
+<link rel="stylesheet" href="../style.css?v=poker8">
 <style>
-.floor{display:block; width:100%; height:auto; background:var(--g1); border:1px solid var(--line); border-radius:18px}
-.floor .aisle{stroke:var(--g3); stroke-width:16; stroke-linecap:round}
-.floor .spot{fill:var(--paper); stroke:var(--line); stroke-width:2.5}
-.floor .store{fill:var(--g3); stroke:var(--line); stroke-width:3}
-.floor .dock{stroke:var(--line); stroke-width:3}
-.floor .lab{font:600 12px "Inter Tight",sans-serif; fill:#17120F; text-anchor:middle}
+.floor{display:block; width:100%; height:auto; background:radial-gradient(120% 90% at 50% 40%, #237a52, #1d6a47 55%, #155136); border:6px solid #3a2519; border-radius:22px; box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.floor .aisle{stroke:#2f8a5f; stroke-width:16; stroke-linecap:round}
+.floor .spot{fill:#f6efe2; stroke:#e2c063; stroke-width:2}
+.floor .store{fill:#b3202c; stroke:#e9dfcf; stroke-width:3; stroke-dasharray:6 5}
+.floor .dock{stroke:#f6efe2; stroke-width:3}
+.floor .lab{font:600 12px "Inter Tight",sans-serif; fill:#f6efe2; text-anchor:middle}
 .floor .pod{stroke:#17120F; stroke-width:2}
 .floor .bot circle{fill:#fff; stroke:#17120F; stroke-width:3}
-.floor .bot.full circle{fill:#D9707C}
+.floor .bot.full circle{fill:#1c1c1f; stroke:#f6efe2}
+.floor .bot.full text{fill:#fff}
 .floor .bot text{font:700 15px "Inter Tight",sans-serif; fill:#17120F; text-anchor:middle; dominant-baseline:central}
-.floor .clock{font:600 14px "Inter Tight",sans-serif; fill:var(--ink-soft)}
+.floor .clock{font:600 14px "Inter Tight",sans-serif; fill:#e2c063}
 .legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:14px; color:var(--ink-soft)}
 .legend i{display:inline-block; width:12px; height:12px; border:2px solid #17120F; border-radius:3px; margin-right:6px; vertical-align:-1px}
-.legend .rb{border-radius:50%; background:#fff} .legend .rf{border-radius:50%; background:#D9707C}
+.legend .rb{border-radius:50%; background:#fff} .legend .rf{border-radius:50%; background:#1c1c1f}
 .scrub{width:100%; margin-top:14px}
 .bars2{display:grid; gap:8px; margin-top:16px}
 .bar2{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font:600 13.5px "Inter Tight",sans-serif}
 .bar2 .track2{height:24px; background:var(--g1); border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative}
-.bar2 .fill{height:100%; background:var(--g4); transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.bar2 .fill{height:100%; background:#b3202c; color:#fff; transition:width .6s cubic-bezier(.34,1.56,.64,1)}
 .bar2 .num{position:absolute; left:8px; top:1px; font-size:12.5px; color:#17120F; white-space:nowrap}
 @media (max-width:760px){ .bar2{grid-template-columns:96px 1fr} }
 </style>
@@ -72,7 +73,7 @@
       <svg class="floor" id="floor" viewBox="0 0 700 450" role="img" aria-label="Warehouse floor with three robots moving pods from storage to docks"></svg>
       <div class="legend" aria-hidden="true">
         <span><i class="rb"></i>robot, empty</span><span><i class="rf"></i>robot, carrying</span>
-        <span><i style="background:#FFE97A"></i>pod for dock A</span><span><i style="background:#F6A6C1"></i>pod for dock B</span>
+        <span><i style="background:#E2C063"></i>pod for dock A</span><span><i style="background:#D9434F"></i>pod for dock B</span>
       </div>
       <input class="scrub" id="scrub" type="range" min="0" max="0" value="0" step="0.01" aria-label="Time step">
       <div class="ctrl" style="margin-top:10px"><span class="lbl">brain</span>
@@ -145,7 +146,7 @@
 </main>
 <footer class="foot">© 2026 Nicole Li · Vancouver, BC</footer>
 
-<script src="../site.js?v=poker3"></script>
+<script src="../site.js?v=poker8"></script>
 <script>
 (function(){
   // ---------- the floor ----------
@@ -393,7 +394,7 @@
 
   // ---------- drawing ----------
   var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('floor');
-  var POD_COL = {}; POD_COL[STATIONS[0]] = '#FFE97A'; POD_COL[STATIONS[1]] = '#F6A6C1';
+  var POD_COL = {}; POD_COL[STATIONS[0]] = '#E2C063'; POD_COL[STATIONS[1]] = '#D9434F';
   function px(n){ return 60 + NODES[n].x * 96; }
   function py(n){ return 45 + NODES[n].y * 90; }
   function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }

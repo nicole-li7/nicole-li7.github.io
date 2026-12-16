@@ -3,7 +3,7 @@
    The tokens below are the light "card" palette the demos were written against. */
 :root{
   --ink:#17120f; --ink-soft:#5a5047; --paper:#fffdf8; --line:#e3d9c9;
-  --g1:#f6efe2; --g2:#f0e2d4; --g3:#e6cfc4; --g4:#d98a92; --g5:#b3202c;
+  --g1:#f6efe2; --g2:#f3e3d9; --g3:#cfe5d6; --g4:#7cc79c; --g5:#b3202c;
   --bulb:#ffe97a; --shadow:none; --tape:transparent;
   --felt:#1d6a47; --felt-deep:#0f3a27; --cream:#f3ede2; --cream-mute:#c6d2c8; --red:#b3202c; --gold:#e2c063; --wood:#3a2519;
   --display:"Newsreader",Georgia,"Times New Roman",serif;
@@ -207,3 +207,12 @@ main ul li:nth-child(3n)::before{background:radial-gradient(circle, #1f4fa0 0 42
   .note:nth-child(odd),.note:nth-child(even){transform:none}
   .pnext a{min-width:0; width:100%}
 }
+.chip.green{--c:#1d7444}
+.chip-pile{position:relative; min-height:220px; pointer-events:none}
+.chip-pile .chip{transform:rotate(var(--r,0deg))}
+.chip-pile.pn{flex:1; min-height:90px; align-self:stretch}
+@media (max-width:760px){ .chip-pile{min-height:120px} .chip-pile.pn{display:none} }
+/* stacks anywhere: chips sit on top of each other, a few pixels apart */
+.stack{position:absolute; width:var(--s); height:calc(var(--s) + var(--h))}
+.stack .chip{position:absolute; left:0}
+.chip-pile.pn{min-height:110px; overflow:hidden}

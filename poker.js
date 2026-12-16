@@ -445,7 +445,7 @@ async function start() {
   let shift = 0;
   function cameraAt(p) {
     const i = Math.min(N - 2, Math.floor(p)), t = p - i;
-    const e = ease(clamp((t - 0.12) / 0.76)); // rest a moment at each stop
+    const e = ease(clamp((t - 0.22) / 0.56)); // rest at each stop while its panel is solid
     const A = STOPS[i], B = STOPS[i + 1];
     const ca = cyl(A.pos), cb = cyl(B.pos);
     let da = cb.a - ca.a; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
@@ -475,8 +475,23 @@ async function start() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.fov = w / h < 0.8 ? 58 : 38; camera.updateProjectionMatrix();
     scroller.style.height = ((N - 1) * h + h) + 'px';
+
   }
   size(); addEventListener('resize', size);
+
+  // settle: when scrolling stops close to a stop, glide the rest of the way so its panel is fully shown
+  let settleTimer = 0, settling = false;
+  addEventListener('scroll', () => {
+    if (settling) return;
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
+      const p = scrollY / innerHeight, near = Math.round(p), d = Math.abs(p - near);
+      if (d > 0.01 && d < 0.28) {
+        settling = true; scrollTo({ top: near * innerHeight, behavior: 'smooth' });
+        setTimeout(() => { settling = false; }, 700);
+      }
+    }, 160);
+  }, { passive: true });
 
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   const clickable = seatCards.concat(demoCards, [bean]);
@@ -537,7 +552,7 @@ async function start() {
     // panels
     const near = Math.round(cur);
     stops.forEach((st, i) => {
-      const a = clamp(1 - Math.abs(cur - i) * 3.2);
+      const a = clamp((0.42 - Math.abs(cur - i)) / 0.17); // solid within a quarter screen of the stop
       st.style.opacity = a.toFixed(3); st.style.setProperty('--a', a.toFixed(3));
       st.classList.toggle('on', a > 0.01); st.classList.toggle('live', a > 0.6);
     });

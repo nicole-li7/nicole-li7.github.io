@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../style.css?v=poker3">
+<link rel="stylesheet" href="../style.css?v=poker8">
 <style>
 .is{display:grid; grid-template-columns:290px 1fr; gap:22px; align-items:start}
 .prof{background:var(--g1); border:1px solid var(--line); border-radius:16px; padding:14px}
@@ -156,7 +156,7 @@
 </main>
 <footer class="foot">© 2026 Nicole Li · Vancouver, BC</footer>
 
-<script src="../site.js?v=poker3"></script>
+<script src="../site.js?v=poker8"></script>
 <script>
 (function(){
   // Interest labels expand to search words, like src/options.cpp in the app
@@ -247,7 +247,7 @@
     return {l: l, s: Math.max(0, Math.min(100, total)), raw: total, parts: parts, reasons: reasons, warns: warns};
   }
 
-  function color(s){ return s >= 80 ? '#E58F98' : s >= 60 ? '#F0BFC2' : s >= 40 ? '#F7E3D6' : '#FFFFFF'; }
+  function color(s){ return s >= 80 ? '#7CC79C' : s >= 60 ? '#BFE3CC' : s >= 40 ? '#F3E3D9' : '#FFFFFF'; }
 
   function render(){
     var ms = L.map(score).sort(function(a, b){ return b.s - a.s; });
