@@ -254,29 +254,36 @@ async function start() {
       g.fillStyle = 'rgba(23,18,15,.6)'; g.font = '500 24px "JetBrains Mono"'; g.fillText(sub, w / 2, h / 2 + 168);
     });
   }
-  function demoTex(rank, img) {
+  function demoTex(rank, img) { return picTex({ rank, img, title: 'Demo', sub: 'CLICK TO PLAY →' }); }
+  function picTex({ rank, img, title, sub, suit = '♦', color = '#b3243f', tall = false }) {
     return canvasTex(512, 720, (g, w, h) => {
       g.clearRect(0, 0, w, h); roundRect(g, 0, 0, w, h, 40); g.fillStyle = '#f8f3ea'; g.fill();
       roundRect(g, 18, 18, w - 36, h - 36, 28); g.strokeStyle = 'rgba(179,36,63,.25)'; g.lineWidth = 3; g.stroke();
       g.fillStyle = '#b3243f'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText('♦', 0, 62); g.restore(); };
+      g.fillStyle = color;
+      const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText(suit, 0, 62); g.restore(); };
       corner(64, 70, 0); corner(w - 64, h - 70, Math.PI);
-      // the screenshot, cropped to fill a frame in the middle of the card
-      const fx = 70, fy = 175, fw = w - 140, fh = 300;
+      // the picture, cropped to fill a frame in the middle of the card
+      const fx = 70, fy = tall ? 130 : 175, fw = w - 140, fh = tall ? 390 : 300;
       g.save(); roundRect(g, fx, fy, fw, fh, 16); g.clip();
       g.fillStyle = '#efe7d8'; g.fillRect(fx, fy, fw, fh);
       if (img && img.width) {
         const sc = Math.max(fw / img.width, fh / img.height), dw = img.width * sc, dh = img.height * sc;
-        g.drawImage(img, fx + (fw - dw) / 2, fy, dw, dh);
+        g.drawImage(img, fx + (fw - dw) / 2, tall ? fy + (fh - dh) / 2 : fy, dw, dh);
+      } else {
+        g.fillStyle = 'rgba(23,18,15,.45)'; g.font = '500 22px "JetBrains Mono"'; g.fillText('PHOTO COMING SOON', w / 2, fy + fh / 2);
       }
       g.restore();
       roundRect(g, fx, fy, fw, fh, 16); g.strokeStyle = 'rgba(23,18,15,.18)'; g.lineWidth = 2; g.stroke();
-      g.fillStyle = '#17120f'; g.font = '500 54px Newsreader'; g.fillText('Demo', w / 2, 540);
-      g.fillStyle = '#b3243f'; g.font = '500 24px "JetBrains Mono"'; g.fillText('CLICK TO PLAY →', w / 2, 595);
+      g.fillStyle = '#17120f'; g.font = '500 50px Newsreader'; g.fillText(title, w / 2, tall ? 572 : 540);
+      if (sub) { g.fillStyle = color; g.font = '500 24px "JetBrains Mono"'; g.fillText(sub, w / 2, tall ? 622 : 595); }
     });
   }
   const shots = await Promise.all(['lifetracker', 'internscout', 'search', 'cycle', 'robots'].map(n => new Promise(res => {
     const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'images/' + n + '.png';
+  })));
+  const photos = await Promise.all(['matcha.jpg', 'images/about-badminton.jpg', 'arena.jpg'].map(src => new Promise(res => {
+    const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
   })));
   const pages = ['lifetracker', 'internscout', 'search', 'cycle', 'robots'].map(n => 'projects/' + n + '.html');
 
@@ -359,16 +366,17 @@ async function start() {
     return new THREE.Vector3(a.x, 1.75, a.z);
   }
   const BOARD_Z = -0.8;
-  const boardFaces = [
-    ['3', 'Hackathon', '3RD PLACE · UBC', '♠'],
-    ['A', 'Badminton', 'PROVINCIAL CHAMPION', '♣'],
-    ['K', 'Physics club', 'CLUB LEAD · COACH', '♠'],
-    ['★', 'Wild card', 'SKILLS', '★'],
-    ['A', 'Get in touch', 'NICOLE.LI.2025@GMAIL.COM', '♠'],
+  const RED = '#b3243f', BLACK = '#17120f';
+  const boardTex = [
+    picTex({ rank: '3', suit: '♦', color: RED, img: photos[0], title: 'Matcha break', tall: true }),
+    picTex({ rank: 'A', suit: '♣', color: BLACK, img: photos[1], title: 'Badminton', tall: true }),
+    picTex({ rank: '9', suit: '♥', color: RED, img: photos[2], title: 'Concert night', tall: true }),
+    faceTex('7', 'Skills', 'C++ · SWIFT · PYTHON · JAVA', '♠', BLACK),
+    faceTex('A', 'Get in touch', 'NICOLE.LI.2025@GMAIL.COM', '♠', BLACK),
   ];
   const deckAt = new THREE.Vector3(-1.25, 0.14, -R + 0.62);
-  const board = boardFaces.map((f, i) => {
-    const c = card(faceTex(f[0], f[1], f[2], f[3], '#17120f'));
+  const board = boardTex.map((tex, i) => {
+    const c = card(tex);
     c.userData = { slot: new THREE.Vector3(-1.0 + i * 0.5, 0.012, BOARD_Z), dealAt: i < 3 ? 6 : i === 3 ? 7 : 8, order: i < 3 ? i : 0 };
     c.visible = false; table.add(c); return c;
   });
