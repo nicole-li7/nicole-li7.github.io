@@ -183,15 +183,15 @@ async function start() {
   }
 
   // ---------- chips ----------
-  const CHIP_R = 0.17, CHIP_H = 0.042;
+  const CHIP_R = 0.135, CHIP_H = 0.034;
   const chipGeo = new THREE.CylinderGeometry(CHIP_R, CHIP_R, CHIP_H, 10);
-  const chipColors = { pink: 0xd94f86, black: 0x1f1f22, cream: 0xe9e2d2, gold: 0xc9a24f };
+  const chipColors = { red: 0xb81f2c, black: 0x1c1c1f, white: 0xefe9dc, green: 0x1d7444 };
   const chipEdge = {};
   function edgeTex(col) {
     if (chipEdge[col]) return chipEdge[col];
     chipEdge[col] = canvasTex(256, 32, (g, w, h) => {
       g.fillStyle = '#' + new THREE.Color(col).getHexString(); g.fillRect(0, 0, w, h);
-      g.fillStyle = col === chipColors.cream ? '#d94f86' : '#f4efe4';
+      g.fillStyle = col === chipColors.white ? '#b81f2c' : '#f4efe4';
       for (let i = 0; i < 8; i++) g.fillRect(i * w / 8 + 6, 0, w / 16, h);
     });
     return chipEdge[col];
@@ -215,9 +215,9 @@ async function start() {
   }
   function chipTop(label, col) {
     return canvasTex(256, 256, (g, w) => {
-      const c = '#' + new THREE.Color(col).getHexString(), light = col === chipColors.cream;
+      const c = '#' + new THREE.Color(col).getHexString(), light = col === chipColors.white;
       g.fillStyle = c; g.fillRect(0, 0, w, w);
-      g.fillStyle = light ? '#d94f86' : '#f4efe4';
+      g.fillStyle = light ? '#b81f2c' : '#f4efe4';
       for (let i = 0; i < 8; i++) { g.save(); g.translate(w / 2, w / 2); g.rotate(i * Math.PI / 4); g.fillRect(-10, -w / 2, 20, 28); g.restore(); }
       g.strokeStyle = light ? 'rgba(23,18,15,.35)' : 'rgba(244,239,228,.55)'; g.lineWidth = 4; g.beginPath(); g.arc(w / 2, w / 2, w * 0.32, 0, Math.PI * 2); g.stroke();
       g.fillStyle = light ? '#17120f' : '#f4efe4'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -227,18 +227,18 @@ async function start() {
   }
 
   // ---------- cards ----------
-  const CW = 0.64, CD = 0.9, CT = 0.012;
+  const CW = 0.44, CD = 0.62, CT = 0.009;
   const cardGeo = new THREE.BoxGeometry(CW, CT, CD);
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   const backTex = canvasTex(512, 720, (g, w, h) => {
     g.clearRect(0, 0, w, h); roundRect(g, 0, 0, w, h, 40); g.fillStyle = '#f6f0e4'; g.fill();
-    roundRect(g, 22, 22, w - 44, h - 44, 26); g.fillStyle = '#9c2a55'; g.fill();
+    roundRect(g, 22, 22, w - 44, h - 44, 26); g.fillStyle = '#b3202c'; g.fill();
     g.save(); roundRect(g, 22, 22, w - 44, h - 44, 26); g.clip();
     g.strokeStyle = 'rgba(246,240,228,.22)'; g.lineWidth = 3;
     for (let i = -h; i < w + h; i += 26) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.stroke(); g.beginPath(); g.moveTo(i + h, 0); g.lineTo(i, h); g.stroke(); }
     g.restore();
     g.beginPath(); g.ellipse(w / 2, h / 2, 92, 120, 0, 0, Math.PI * 2); g.fillStyle = '#f6f0e4'; g.fill();
-    g.fillStyle = '#9c2a55'; g.font = 'italic 600 130px Newsreader'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', w / 2, h / 2 + 6);
+    g.fillStyle = '#b3202c'; g.font = 'italic 600 130px Newsreader'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', w / 2, h / 2 + 6);
   });
   function faceTex(rank, title, sub) {
     return canvasTex(512, 720, (g, w, h) => {
@@ -271,7 +271,7 @@ async function start() {
     ['10', 'Robot Router', 'PYTHON · HACKATHON'],
   ];
   const seatCards = [];
-  const seatChipColors = [['pink', 'black'], ['black', 'cream'], ['gold', 'pink'], ['cream', 'black'], ['pink', 'gold']];
+  const seatChipColors = [['red', 'black'], ['black', 'white'], ['green', 'red'], ['white', 'black'], ['red', 'green']];
   for (let k = 0; k < SEATS; k++) {
     const s = seatS(k);
     const cardAt = around(s, -0.62), chairAt = around(s, 1.25), cup = around(s + 0.035, 0.48);
@@ -282,7 +282,7 @@ async function start() {
     table.add(face); seatCards.push(face);
     // a second, face-down hole card beside it
     const hole = card(backTex);
-    const side = new THREE.Vector3(-cardAt.nz, 0, cardAt.nx).multiplyScalar(0.7);
+    const side = new THREE.Vector3(-cardAt.nz, 0, cardAt.nx).multiplyScalar(0.5);
     hole.position.set(cardAt.x + side.x, 0.012, cardAt.z + side.z); hole.rotation.y = yaw + 0.12; table.add(hole);
     // chips in front of the seat
     const ch = around(s - 0.03, -0.25), ch2 = around(s - 0.05, -0.32);
@@ -297,7 +297,7 @@ async function start() {
   const tray = new THREE.Group();
   const trayBox = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.5), woodDark)); tray.add(trayBox);
   const lyingChipGeo = new THREE.CylinderGeometry(CHIP_R * 0.8, CHIP_R * 0.8, 0.9, 10).rotateZ(Math.PI / 2);
-  ['pink', 'black', 'cream', 'gold', 'pink', 'black'].forEach((c, i) => { const r = shadow(new THREE.Mesh(lyingChipGeo, plainChipMats[c])); r.position.set(-0.6 + i * 0.24, 0.1, 0); r.scale.set(1, 0.95, 0.95); tray.add(r); });
+  ['red', 'black', 'white', 'green', 'red', 'black'].forEach((c, i) => { const r = shadow(new THREE.Mesh(lyingChipGeo, plainChipMats[c])); r.position.set(-0.6 + i * 0.24, 0.1, 0); r.scale.set(1, 0.95, 0.95); tray.add(r); });
   tray.position.set(0, 0.03, -R + 0.45); table.add(tray);
   for (let i = 0; i < 14; i++) { const d = card(backTex); d.position.set(-1.25, 0.008 + i * CT, -R + 0.62); d.rotation.y = 0.2; table.add(d); }
   const dbTex = canvasTex(256, 256, (g, w) => { g.fillStyle = '#f6f0e4'; g.beginPath(); g.arc(w / 2, w / 2, w / 2, 0, 7); g.fill(); g.fillStyle = '#17120f'; g.font = 'italic 600 120px Newsreader'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', w / 2, w / 2 + 6); g.font = '500 22px "JetBrains Mono"'; g.fillText('DEALER', w / 2, w / 2 + 84); });
@@ -307,9 +307,9 @@ async function start() {
 
   // the pot: skill chips, each top chip printed with a skill
   const skills = [
-    ['C++', 'pink'], ['Swift', 'pink'], ['Python', 'pink'], ['Java', 'pink'], ['JavaScript', 'pink'], ['HTML/CSS', 'pink'],
+    ['C++', 'red'], ['Swift', 'red'], ['Python', 'red'], ['Java', 'red'], ['JavaScript', 'red'], ['HTML/CSS', 'red'],
     ['SwiftUI', 'black'], ['SDL2', 'black'], ['CMake', 'black'], ['Git', 'black'], ['Xcode', 'black'],
-    ['Data structs', 'cream'], ['OOP', 'cream'], ['A*', 'cream'], ['Minimax', 'cream'], ['APIs', 'cream'],
+    ['Data structs', 'white'], ['OOP', 'white'], ['A*', 'white'], ['Minimax', 'white'], ['APIs', 'white'],
   ];
   const pot = new THREE.Group();
   skills.forEach(([name, col], i) => {
@@ -323,15 +323,15 @@ async function start() {
   // each stop: camera position, the point it looks at, and how far to slide the view sideways for the text panel
   const look = (k, lift = 0.05) => { const c = seatCards[k].userData.seat; return new THREE.Vector3(c.x * 0.92, lift, c.z * 0.92); };
   function seatCam(k) {
-    const a = around(seatS(k), 2.15);
-    return new THREE.Vector3(a.x, 2.45, a.z);
+    const a = around(seatS(k), 1.45);
+    return new THREE.Vector3(a.x, 1.75, a.z);
   }
   const STOPS = [
     { pos: new THREE.Vector3(4.9, 6.6, 8.0), at: new THREE.Vector3(0.2, -0.6, 0), shift: 0.24 },
     ...[0, 1, 2, 3, 4].map(k => ({ pos: seatCam(k), at: look(k), shift: stops[k + 1].dataset.side === 'right' ? -0.2 : 0.2 })),
     { pos: new THREE.Vector3(-0.2, 3.3, 3.3), at: new THREE.Vector3(0, 0.05, -0.1), shift: -0.2 },  // the pot
     { pos: new THREE.Vector3(-6.6, 1.5, 1.6), at: new THREE.Vector3(0.6, -0.2, -0.2), shift: 0.22 },  // low, across the felt
-    { pos: new THREE.Vector3(0.4, 6.4, 3.4), at: new THREE.Vector3(0, -0.2, 0.25), shift: 0.18 },    // showdown, from above
+    { pos: new THREE.Vector3(0.3, 4.4, 2.7), at: new THREE.Vector3(0, -0.15, 0.2), shift: 0.18 },    // showdown, from above
   ];
   // interpolate around the table (by angle) so the camera circles instead of cutting through it
   const cyl = (v) => ({ a: Math.atan2(v.z, v.x), r: Math.hypot(v.x, v.z), y: v.y });
@@ -395,8 +395,8 @@ async function start() {
     seatCards.forEach((c, k) => {
       const stop = k + 1;
       const flip = Math.max(ease(clamp((cur - stop + 0.75) / 0.55)), show);
-      const lift = Math.sin(clamp((cur - stop + 0.75) / 0.55) * Math.PI) * 0.45 * (1 - show);
-      const mid = new THREE.Vector3(-1.3 + k * 0.65, 0.02, 0.15);
+      const lift = Math.sin(clamp((cur - stop + 0.75) / 0.55) * Math.PI) * 0.3 * (1 - show);
+      const mid = new THREE.Vector3(-1.0 + k * 0.5, 0.02, 0.15);
       c.position.lerpVectors(c.userData.seat, mid, show); c.position.y += lift + Math.sin(show * Math.PI) * 0.6;
       c.rotation.y = c.userData.yaw * (1 - show) + Math.PI * show;
       c.rotation.z = Math.PI * flip;
