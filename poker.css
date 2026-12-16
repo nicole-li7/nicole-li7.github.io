@@ -290,3 +290,4 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
 .fan .pc{display:flex; flex-direction:column; align-items:center; line-height:1}
 .fan .pc b{font-size:16px; margin:1px 0 0}
 .fan .ph{padding-top:30px}
+.about-panel .hl li:nth-child(4)::before{background:radial-gradient(circle, #1d7444 0 42%, #fff 43% 50%, #1d7444 51% 60%, transparent 61%), repeating-conic-gradient(#f7f2e8 0 18deg, #1d7444 18deg 45deg)}
