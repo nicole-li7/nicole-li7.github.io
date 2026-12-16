@@ -282,3 +282,6 @@ footer.foot{position:relative; z-index:2; text-align:center; font-size:12.5px; c
   .fan .ph{transform:translateX(calc(-50% + (var(--i) - 2.5) * 48px)) rotate(calc((var(--i) - 2.5) * 6deg))}
   .fan .ph:hover,.fan .ph:focus-visible{transform:translateX(calc(-50% + (var(--i) - 2.5) * 48px)) translateY(-40px) rotate(calc((var(--i) - 2.5) * 3deg)) scale(1.08)}
 }
+/* demo screenshots are 16:10; show them whole */
+.pcard .shot{aspect-ratio:16/10; background:#f6efe2}
+.pcard .shot img{object-fit:cover; object-position:center}

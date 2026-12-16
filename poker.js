@@ -307,12 +307,12 @@ async function start() {
       const corner = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.font = '600 74px Newsreader'; g.fillText(rank, 0, 0); g.font = '58px serif'; g.fillText(suit, 0, 62); g.restore(); };
       corner(64, 70, 0); corner(w - 64, h - 70, Math.PI);
       // the picture, cropped to fill a frame in the middle of the card
-      const fx = 70, fy = tall ? 130 : 175, fw = w - 140, fh = tall ? 390 : 300;
+      const fx = 70, fy = tall ? 130 : 200, fw = w - 140, fh = tall ? 390 : Math.round((w - 140) / 1.6);
       g.save(); roundRect(g, fx, fy, fw, fh, 16); g.clip();
       g.fillStyle = '#efe7d8'; g.fillRect(fx, fy, fw, fh);
       if (img && img.width) {
         const sc = Math.max(fw / img.width, fh / img.height), dw = img.width * sc, dh = img.height * sc;
-        g.drawImage(img, fx + (fw - dw) / 2, tall ? fy + (fh - dh) / 2 : fy, dw, dh);
+        g.drawImage(img, fx + (fw - dw) / 2, fy + (fh - dh) / 2, dw, dh);
       } else {
         g.fillStyle = 'rgba(23,18,15,.45)'; g.font = '500 22px "JetBrains Mono"'; g.fillText('PHOTO COMING SOON', w / 2, fy + fh / 2);
       }
@@ -323,7 +323,7 @@ async function start() {
     });
   }
   const shots = await Promise.all(['lifetracker', 'internscout', 'search', 'cycle', 'robots'].map(n => new Promise(res => {
-    const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'images/' + n + '.png';
+    const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'images/' + n + '.png?v=2';
   })));
   const photos = await Promise.all(['matcha.jpg', 'images/bean-sit.jpg', 'arena.jpg'].map(src => new Promise(res => {
     const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
