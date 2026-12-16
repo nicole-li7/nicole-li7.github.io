@@ -33,12 +33,12 @@
   var d = document.createElement('dialog'); d.className = 'rv'; d.setAttribute('aria-label', 'Resume');
   d.innerHTML =
     '<div class="rv-bar">' +
-      '<div class="rv-title"><small>UBC Computer Science · Class of 2029</small>Nicole Li · Resume</div>' +
+      '<div class="rv-title"><small>UBC Computer Science · Class of 2028</small>Nicole Li · Resume</div>' +
       '<a class="rv-btn red" href="' + pdf + '" download="Nicole_Li_Resume.pdf">Download PDF</a>' +
       '<a class="rv-btn" href="' + pdf + '" target="_blank" rel="noopener">Open in new tab ↗</a>' +
       '<button class="rv-btn rv-x" type="button" aria-label="Close resume">✕</button>' +
     '</div>' +
-    '<div class="rv-paper"><img src="' + base + 'resume.jpg" alt="Nicole Li\'s resume: education at UBC, projects, skills and activities"></div>' +
+    '<div class="rv-paper"><img src="' + base + 'resume.jpg?v=2" alt="Nicole Li\'s resume: education at UBC, projects, skills and activities"></div>' +
     '<p class="rv-hint">Press Esc or click outside to close</p>';
   document.body.appendChild(d);
   d.querySelector('.rv-x').addEventListener('click', function () { d.close(); });
